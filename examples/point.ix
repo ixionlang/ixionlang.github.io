@@ -7,8 +7,8 @@ def move(point: Point): Point {
 }
 
 def main() {
-    const origin = Point(1, 2)
-    const moved = move(origin)
+    let origin = Point(1, 2)
+    let moved = move(origin)
 
     // origin.x всё ещё равен 1
     std::println(moved.x)

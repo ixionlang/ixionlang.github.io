@@ -10,6 +10,7 @@
     <meta property="og:type" content="article" />
     <title>Руководство для начинающих — Ixion</title>
     <link rel="icon" type="image/png" href="../assets/ixion-planet.png" />
+    <script src="../assets/theme.js"></script>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../assets/docs.css" />
   </head>
@@ -20,15 +21,18 @@
     <a class="brand" href="../index.html" aria-label="Ixion — Главная">
       <img src="../assets/ixion-logo.png" alt="ixion" width="126" height="42" />
     </a>
-    <nav class="docs-nav" aria-label="Основная навигация">
-      <a href="../docs/ru.html" class="active">Руководство</a>
-      <a href="../spec/specification.ru.html">Спецификация</a>
-      <a href="../spec/grammar.html">Грамматика</a>
-      <a class="docs-github" href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    </nav>
-    <button class="docs-menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
-      <span aria-hidden="true">☰</span> Содержание
-    </button>
+    <div class="docs-header-controls">
+      <nav class="docs-nav" aria-label="Основная навигация">
+        <a href="../docs/ru.html" class="active">Руководство</a>
+        <a href="../spec/specification.ru.html">Спецификация</a>
+        <a href="../spec/grammar.html">Грамматика</a>
+        <a class="docs-github" href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <button class="docs-menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
+        <span aria-hidden="true">☰</span> Содержание
+      </button>
+      <button class="theme-switch" type="button" role="switch" aria-label="Тёмная тема" aria-checked="false" hidden></button>
+    </div>
   </header>
 </div>
     <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -45,7 +49,7 @@
       <input type="search" placeholder="Найти раздел…" aria-label="Поиск по разделам" autocomplete="off" />
     </label>
     <nav class="docs-toc" aria-label="Содержание документа">
-      <div class="toc-section"><a class="toc-link toc-level-2" href="#подготовка-и-запуск">Подготовка и запуск</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#что-понадобится">Что понадобится</a><a class="toc-link toc-level-3" href="#сборка-компилятора">Сборка компилятора</a><a class="toc-link toc-level-3" href="#запуск-файла">Запуск файла</a><a class="toc-link toc-level-3" href="#режимы-компилятора">Режимы компилятора</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#первая-программа">Первая программа</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#как-читать-код">Как читать код</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#значения-и-базовые-типы">Значения и базовые типы</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#имена-const-и-var">Имена: const и var</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#операторы-и-условия">Операторы и условия</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#функции">Функции</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#циклы">Циклы</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#while">While</a><a class="toc-link toc-level-3" href="#for">For</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#неизменяемые-списки">Неизменяемые списки</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#option-значение-может-отсутствовать">Option: значение может отсутствовать</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#безопасное-обновление">Безопасное обновление</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#функциональные-операции-со-списками">Функциональные операции со списками</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#структуры-и-обновление-with">Структуры и обновление with</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#кортежи">Кортежи</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#enum-несколько-форм-одного-типа">Enum: несколько форм одного типа</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#рекурсивные-данные">Рекурсивные данные</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#case-и-шаблоны">Case и шаблоны</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#шаблоны">Шаблоны</a><a class="toc-link toc-level-3" href="#дополнительные-условия-guards">Дополнительные условия: guards</a><a class="toc-link toc-level-3" href="#полнота-и-недостижимые-ветви">Полнота и недостижимые ветви</a><a class="toc-link toc-level-3" href="#блоки-ветвей-и-return">Блоки ветвей и return</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#result-ожидаемые-ошибки">Result: ожидаемые ошибки</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#обобщённые-типы-и-функции">Обобщённые типы и функции</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#лямбды-и-функции-как-значения">Лямбды и функции как значения</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#захват-по-значению">Захват по значению</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#объединения-типов-и-any">Объединения типов и any</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#модули-и-несколько-файлов">Модули и несколько файлов</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#стандартные-модули">Стандартные модули</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#args-и-fs-аргументы-программы-и-файлы">Args и fs: аргументы программы и файлы</a><a class="toc-link toc-level-3" href="#std-вывод-и-работа-с-данными">Std: вывод и работа с данными</a><a class="toc-link toc-level-3" href="#strings-преобразование-текста">Strings: преобразование текста</a><a class="toc-link toc-level-3" href="#http-сетевые-запросы">Http: сетевые запросы</a><a class="toc-link toc-level-3" href="#async-фоновые-действия">Async: фоновые действия</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#учебный-проект-список-задач">Учебный проект: список задач</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#частые-ошибки">Частые ошибки</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#нельзя-присвоить-const">«Нельзя присвоить const»</a><a class="toc-link toc-level-3" href="#не-удаётся-вывести-тип">«Не удаётся вывести тип»</a><a class="toc-link toc-level-3" href="#case-не-покрывает-все-значения">«Case не покрывает все значения»</a><a class="toc-link toc-level-3" href="#недостижимая-ветвь">«Недостижимая ветвь»</a><a class="toc-link toc-level-3" href="#ожидался-int-получен-optionint">«Ожидался int, получен Option[int]»</a><a class="toc-link toc-level-3" href="#функция-не-всегда-возвращает-значение">«Функция не всегда возвращает значение»</a><a class="toc-link toc-level-3" href="#готовый-int-не-подходит-вместо-float">«Готовый int[] не подходит вместо float[]»</a><a class="toc-link toc-level-3" href="#ошибки-запуска">Ошибки запуска</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#ограничения-текущей-версии">Ограничения текущей версии</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#упражнения-и-памятка">Упражнения и памятка</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#попробуйте-самостоятельно">Попробуйте самостоятельно</a><a class="toc-link toc-level-3" href="#короткая-памятка">Короткая памятка</a></div></div>
+      <div class="toc-section"><a class="toc-link toc-level-2" href="#подготовка-и-запуск">Подготовка и запуск</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#что-понадобится">Что понадобится</a><a class="toc-link toc-level-3" href="#сборка-компилятора">Сборка компилятора</a><a class="toc-link toc-level-3" href="#запуск-файла">Запуск файла</a><a class="toc-link toc-level-3" href="#режимы-компилятора">Режимы компилятора</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#первая-программа">Первая программа</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#как-читать-код">Как читать код</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#значения-и-базовые-типы">Значения и базовые типы</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#привязки-let-и-let-mut">Привязки let и let mut</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#операторы-и-условия">Операторы и условия</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#функции">Функции</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#циклы">Циклы</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#while">While</a><a class="toc-link toc-level-3" href="#for">For</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#неизменяемые-списки">Неизменяемые списки</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#option-значение-может-отсутствовать">Option: значение может отсутствовать</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#безопасное-обновление">Безопасное обновление</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#функциональные-операции-со-списками">Функциональные операции со списками</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#структуры-и-обновление-with">Структуры и обновление with</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#кортежи">Кортежи</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#enum-несколько-форм-одного-типа">Enum: несколько форм одного типа</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#рекурсивные-данные">Рекурсивные данные</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#case-и-шаблоны">Case и шаблоны</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#шаблоны">Шаблоны</a><a class="toc-link toc-level-3" href="#дополнительные-условия-guards">Дополнительные условия: guards</a><a class="toc-link toc-level-3" href="#полнота-и-недостижимые-ветви">Полнота и недостижимые ветви</a><a class="toc-link toc-level-3" href="#блоки-ветвей-и-return">Блоки ветвей и return</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#result-ожидаемые-ошибки">Result: ожидаемые ошибки</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#обобщённые-типы-и-функции">Обобщённые типы и функции</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#лямбды-и-функции-как-значения">Лямбды и функции как значения</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#захват-по-значению">Захват по значению</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#объединения-типов-и-any">Объединения типов и any</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#модули-и-несколько-файлов">Модули и несколько файлов</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#стандартные-модули">Стандартные модули</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#std-вывод-и-работа-с-данными">Std: вывод и работа с данными</a><a class="toc-link toc-level-3" href="#strings-преобразование-текста">Strings: преобразование текста</a><a class="toc-link toc-level-3" href="#http-сетевые-запросы">Http: сетевые запросы</a><a class="toc-link toc-level-3" href="#async-фоновые-действия">Async: фоновые действия</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#учебный-проект-список-задач">Учебный проект: список задач</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#частые-ошибки">Частые ошибки</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#переприсваивание-неизменяемой-привязки">Переприсваивание неизменяемой привязки</a><a class="toc-link toc-level-3" href="#не-удаётся-вывести-тип">«Не удаётся вывести тип»</a><a class="toc-link toc-level-3" href="#case-не-покрывает-все-значения">«Case не покрывает все значения»</a><a class="toc-link toc-level-3" href="#недостижимая-ветвь">«Недостижимая ветвь»</a><a class="toc-link toc-level-3" href="#ожидался-int-получен-optionint">«Ожидался int, получен Option[int]»</a><a class="toc-link toc-level-3" href="#функция-не-всегда-возвращает-значение">«Функция не всегда возвращает значение»</a><a class="toc-link toc-level-3" href="#готовый-int-не-подходит-вместо-float">«Готовый int[] не подходит вместо float[]»</a><a class="toc-link toc-level-3" href="#ошибки-запуска">Ошибки запуска</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#ограничения-текущей-версии">Ограничения текущей версии</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#упражнения-и-памятка">Упражнения и памятка</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#попробуйте-самостоятельно">Попробуйте самостоятельно</a><a class="toc-link toc-level-3" href="#короткая-памятка">Короткая памятка</a></div></div>
       <p class="toc-empty">Разделы не найдены</p>
     </nav>
     <div class="sidebar-footer">
@@ -73,7 +77,7 @@
     <article class="doc-content">
       <p class="doc-lead">Ixion — язык программирования со статической типизацией, который работает на JVM. Он позволяет описывать данные через структуры, списки, кортежи и варианты <code>enum</code>, а затем разбирать их с помощью <code>case</code>.</p>
 <p>Это руководство рассчитано на читателя, который только начинает знакомство с языком. Знание Kotlin или Java не требуется. Если программирование для вас тоже новая тема, читайте разделы по порядку: каждый следующий использует предыдущие.</p>
-<p>Руководство описывает реализованное ядро текущей рабочей версии компилятора. <a href="../spec/specification.ru.html">Спецификация</a> содержит также целевые возможности, которые ещё находятся в разработке. Их перечень есть в <a href="#ограничения-текущей-версии">разделе об ограничениях</a> и</p>
+<p>Формальные правила языка приведены в <a href="../spec/specification.ru.html">спецификации Ixion</a>.</p>
 <h2 id="подготовка-и-запуск">Подготовка и запуск<a class="heading-anchor" href="#подготовка-и-запуск" aria-label="Ссылка на раздел">#</a></h2>
 <h3 id="что-понадобится">Что понадобится<a class="heading-anchor" href="#что-понадобится" aria-label="Ссылка на раздел">#</a></h3>
 <ul><li>JDK 21: комплект Java, в который входят команды <code>java</code> и <code>javac</code>.</li><li>Git для получения исходников или распакованная копия репозитория.</li><li>Любой текстовый редактор. Исходные файлы Ixion имеют расширение <code>.ix</code>.</li></ul>
@@ -132,7 +136,7 @@
   </div>
   <pre tabindex="0"><code class="language-powershell">.\<span class="tok-kw">gradlew</span>.bat <span class="tok-flag">-q</span> <span class="tok-flag">-I</span> docs/run-ixion.gradle <span class="tok-kw">runIxion</span> <span class="tok-flag">--args</span>=<span class="tok-str">&quot;hello.ix&quot;</span></code></pre>
 </div>
-<p>Все команды ниже предполагают запуск из корня репозитория. Путь к программе может быть относительным, например <code>examples/tutorial.ix</code>. Локальные модули ищутся относительно корня проекта, из которого запущен компилятор.</p>
+<p>Все команды ниже предполагают запуск из корня репозитория. Путь к программе может быть относительным, например <code>examples/simple_list.ix</code>. Локальные модули ищутся относительно корня проекта, из которого запущен компилятор.</p>
 <h3 id="режимы-компилятора">Режимы компилятора<a class="heading-anchor" href="#режимы-компилятора" aria-label="Ссылка на раздел">#</a></h3>
 <p>По умолчанию Ixion создаёт JVM-байткод и запускает программу. Второй вариант сначала генерирует Java, затем компилирует её через <code>javac</code> и запускает:</p>
 <div class="code-block" data-lang="sh">
@@ -143,7 +147,7 @@
   <pre tabindex="0"><code class="language-sh"><span class="tok-fn">./gradlew</span> <span class="tok-flag">-q</span> <span class="tok-flag">-I</span> docs/run-ixion.gradle <span class="tok-kw">runIxion</span> <span class="tok-flag">--args</span>=<span class="tok-str">&quot;--java hello.ix&quot;</span></code></pre>
 </div>
 <div class="table-wrap"><table><thead><tr><th class="align-left">Аргумент</th><th class="align-left">Действие</th></tr></thead><tbody><tr><td class="align-left"><code>--help</code></td><td class="align-left">Показать справку CLI</td></tr><tr><td class="align-left"><code>--compile-only</code></td><td class="align-left">Создать байткод, не запускать программу</td></tr><tr><td class="align-left"><code>--java</code></td><td class="align-left">Использовать генерацию Java</td></tr><tr><td class="align-left"><code>--java --compile-only</code></td><td class="align-left">Только создать Java-исходники</td></tr><tr><td class="align-left"><code>--optimize</code></td><td class="align-left">Включить существующие проходы оптимизации</td></tr></tbody></table></div>
-<p>Результаты компиляции появляются в каталоге <code>.out</code> в корне проекта. Обычный JAR из <code>build/libs</code> не содержит все зависимости и не настроен как самостоятельный исполняемый дистрибутив. Для знакомства пользуйтесь командой выше. Новые ADT и списки проверяются для JVM и Java; Go не является целью этого руководства.</p>
+<p>Результаты компиляции появляются в каталоге <code>.out</code> в корне проекта. Обычный JAR из <code>build/libs</code> не содержит все зависимости и не настроен как самостоятельный исполняемый дистрибутив. Для знакомства пользуйтесь командой выше.</p>
 <h2 id="первая-программа">Первая программа<a class="heading-anchor" href="#первая-программа" aria-label="Ссылка на раздел">#</a></h2>
 <p>Скопируйте весь пример в <code>hello.ix</code>:</p>
 <div class="code-block" data-lang="ixion">
@@ -178,7 +182,7 @@
   <pre tabindex="0"><code class="language-text">// Комментарий до конца строки
 /* Комментарий, который может занимать несколько строк */</code></pre>
 </div>
-<p>Пишите каждый оператор с новой строки. Точки с запятой не нужны. Между аргументами, параметрами, элементами списка, полями и ветвями <code>case</code> ставьте запятые. В объявлениях полей, вариантах <code>enum</code> и ветвях <code>case</code> завершающая запятая допустима. В литерале списка ставьте запятые только между элементами: <code>[1, 2, 3]</code>; завершающая запятая списка пока не поддерживается парсером.</p>
+<p>Пишите каждый оператор с новой строки. Точки с запятой не нужны. Между аргументами, параметрами, элементами списка, полями и ветвями <code>case</code> ставьте запятые. В объявлениях полей, вариантах <code>enum</code> и ветвях <code>case</code> завершающая запятая допустима. В литерале списка ставьте запятые только между элементами, как в <code>[1, 2, 3]</code>.</p>
 <p>Регистр важен: <code>count</code> и <code>Count</code> — разные имена. В примерах типы называются <code>Point</code>, <code>Task</code>, <code>Option</code>, а функции и переменные — <code>sum</code>, <code>task</code>, <code>count</code>. Это соглашение оформления. Выбирайте имена, которые объясняют смысл данных.</p>
 <h2 id="значения-и-базовые-типы">Значения и базовые типы<a class="heading-anchor" href="#значения-и-базовые-типы" aria-label="Ссылка на раздел">#</a></h2>
 <p>Значение — это конкретные данные: число <code>42</code>, строка <code>&quot;текст&quot;</code> или <code>true</code>. Тип описывает, какие данные допустимы и какие действия с ними можно выполнять. Проверка типов происходит до запуска программы.</p>
@@ -193,12 +197,12 @@
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> count: <span class="tok-type">int</span> = <span class="tok-num">3</span>
-    <span class="tok-kw">const</span> price: <span class="tok-type">double</span> = <span class="tok-num">2.5d</span>
-    <span class="tok-kw">const</span> enabled: <span class="tok-type">bool</span> = <span class="tok-kw">true</span>
-    <span class="tok-kw">const</span> letter: <span class="tok-type">char</span> = <span class="tok-str">&#39;A&#39;</span>
-    <span class="tok-kw">const</span> title: <span class="tok-type">string</span> = <span class="tok-str">&quot;Ixion&quot;</span>
-    <span class="tok-kw">const</span> finished: <span class="tok-type">unit</span> = ()
+    <span class="tok-kw">let</span> count: <span class="tok-type">int</span> = <span class="tok-num">3</span>
+    <span class="tok-kw">let</span> price: <span class="tok-type">double</span> = <span class="tok-num">2.5d</span>
+    <span class="tok-kw">let</span> enabled: <span class="tok-type">bool</span> = <span class="tok-kw">true</span>
+    <span class="tok-kw">let</span> letter: <span class="tok-type">char</span> = <span class="tok-str">&#39;A&#39;</span>
+    <span class="tok-kw">let</span> title: <span class="tok-type">string</span> = <span class="tok-str">&quot;Ixion&quot;</span>
+    <span class="tok-kw">let</span> finished: <span class="tok-type">unit</span> = ()
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(count)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(price)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(enabled)
@@ -223,8 +227,8 @@ Ixion
 <p>Строки заключаются в двойные кавычки, <code>char</code> — в одинарные. <code>&quot;A&quot;</code> и <code>&#39;A&#39;</code> имеют разные типы. В строках можно использовать <code>\n</code> для переноса строки, <code>\t</code> для табуляции, <code>\&quot;</code> для кавычки и <code>\\</code> для обратной косой черты.</p>
 <p>Числа могут неявно расширяться в направлении <code>char → int → float → double</code>. Обратное преобразование автоматически не выполняется. Из-за точности <code>float</code> такое расширение не означает, что любое большое целое сохранится без округления.</p>
 <p><code>unit</code> удобно использовать как результат действия, например печати. <code>void</code> пока принимается как другое имя <code>unit</code>; в новом коде используйте <code>unit</code>. <code>never</code> нужен для функций, которые не возвращаются нормально, например <code>std::panic</code>. В обычных прикладных объявлениях новичку он требуется редко.</p>
-<h2 id="имена-const-и-var">Имена: const и var<a class="heading-anchor" href="#имена-const-и-var" aria-label="Ссылка на раздел">#</a></h2>
-<p>Привязка связывает имя со значением. Используйте <code>const</code>, если имя не требуется переприсваивать. <code>var</code> нужен для локального состояния, например счётчика.</p>
+<h2 id="привязки-let-и-let-mut"><span id="имена-const-и-var"></span>Привязки let и let mut<a class="heading-anchor" href="#привязки-let-и-let-mut" aria-label="Ссылка на раздел">#</a></h2>
+<p>Привязка связывает имя со значением. <code>let</code> создаёт неизменяемую привязку. Добавьте <code>mut</code>, если локальному имени нужно присваивать новые значения, например при обновлении счётчика.</p>
 <div class="code-block" data-lang="ixion">
   <div class="code-block-bar">
     <span class="code-lang">Ixion</span>
@@ -233,8 +237,8 @@ Ixion
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> step = <span class="tok-num">2</span>
-    <span class="tok-kw">var</span> count = <span class="tok-num">1</span>
+    <span class="tok-kw">let</span> step = <span class="tok-num">2</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">mut</span> count = <span class="tok-num">1</span>
     count = count + step
     count += <span class="tok-num">3</span>
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(count)
@@ -248,12 +252,13 @@ Ixion
   </div>
   <pre tabindex="0"><code class="language-text">6</code></pre>
 </div>
-<p><code>const</code> не означает «вычисляется при компиляции»: справа может стоять вызов функции. Он означает, что этому имени нельзя присвоить другое значение. Все привязки нужно инициализировать при объявлении.</p>
-<p><code>var</code> разрешает заменить значение целиком, но не делает его поля или элементы изменяемыми. Список <code>[1, 2]</code> остаётся неизменяемым и через <code>const</code>, и через <code>var</code>. Параметры функций, имена в шаблонах и переменная обхода <code>for</code> тоже неизменяемы.</p>
-<p>Объявляйте рабочие значения внутри функций. Инициализация модульных <code>const</code> ещё не завершена, а модульный <code>var</code> запрещён.</p>
+<p>Каждая привязка требует инициализатора. Значение может вычисляться при выполнении программы, например вызовом функции.</p>
+<p><code>let mut</code> разрешает присвоить имени новое значение целиком. Поля структур и элементы списков остаются неизменяемыми при обеих формах объявления. Параметры функций, имена в шаблонах и переменная обхода <code>for</code> тоже неизменяемы.</p>
+<p>Объявляйте рабочие значения внутри функций. На уровне модуля доступен только <code>let</code> без <code>mut</code>.</p>
+<p>При переносе старого кода замените объявления <code>const</code> на <code>let</code>, а объявления <code>var</code> на <code>let mut</code>.</p>
 <h2 id="операторы-и-условия">Операторы и условия<a class="heading-anchor" href="#операторы-и-условия" aria-label="Ссылка на раздел">#</a></h2>
 <p>Основные операции:</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">Категория</th><th class="align-left">Операторы</th></tr></thead><tbody><tr><td class="align-left">Арифметика</td><td class="align-left"><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td></tr><tr><td class="align-left">Сравнения чисел</td><td class="align-left"><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td></tr><tr><td class="align-left">Логика</td><td class="align-left"><code>!</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>^</code> — XOR</td></tr><tr><td class="align-left">Присваивание локальному <code>var</code></td><td class="align-left"><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></td></tr><tr><td class="align-left">Соединение строк</td><td class="align-left"><code>+</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Категория</th><th class="align-left">Операторы</th></tr></thead><tbody><tr><td class="align-left">Арифметика</td><td class="align-left"><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td></tr><tr><td class="align-left">Сравнения чисел</td><td class="align-left"><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td></tr><tr><td class="align-left">Логика</td><td class="align-left"><code>!</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>^</code> — XOR</td></tr><tr><td class="align-left">Присваивание имени, объявленному через <code>let mut</code></td><td class="align-left"><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></td></tr><tr><td class="align-left">Соединение строк</td><td class="align-left"><code>+</code></td></tr></tbody></table></div>
 <p><code>*</code>, <code>/</code>, <code>%</code> выполняются раньше <code>+</code> и <code>-</code>; скобки позволяют явно задать порядок. Деление двух <code>int</code> отбрасывает дробную часть. Чтобы получить дробный результат, используйте дробные операнды. Деление целого числа на ноль — авария выполнения.</p>
 <p>Условие <code>if</code> должно иметь тип <code>bool</code>. Число или строка не превращаются в условие автоматически. <code>else if</code> добавляет другую проверку, <code>else</code> — оставшийся случай.</p>
 <div class="code-block" data-lang="ixion">
@@ -264,8 +269,8 @@ Ixion
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> age = <span class="tok-num">20</span>
-    <span class="tok-kw">const</span> hasTicket = <span class="tok-kw">true</span>
+    <span class="tok-kw">let</span> age = <span class="tok-num">20</span>
+    <span class="tok-kw">let</span> hasTicket = <span class="tok-kw">true</span>
     <span class="tok-kw">if</span> age &gt;= <span class="tok-num">18</span> &amp;&amp; hasTicket {
         <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-str">&quot;Вход разрешён&quot;</span>)
     } <span class="tok-kw">else</span> <span class="tok-kw">if</span> age &lt; <span class="tok-num">18</span> {
@@ -290,7 +295,7 @@ Ixion
 20</code></pre>
 </div>
 <p><code>&amp;&amp;</code> не вычисляет правую часть, если слева <code>false</code>; <code>||</code> — если слева <code>true</code>. Это удобно для последовательных проверок. XOR <code>^</code> вычисляет оба аргумента.</p>
-<p><code>if</code> используется как оператор управления, а не как выражение для присваивания результата. Для выбора значения можно написать функцию с <code>return</code> или <code>case</code>. Сравнение целых и логических значений работает; строки удобно сравнивать через <code>strings::equals</code>. Структурное <code>==</code> для списков, структур, кортежей и ADT пока не реализовано.</p>
+<p><code>if</code> используется как оператор управления, а не как выражение для присваивания результата. Для выбора значения можно написать функцию с <code>return</code> или <code>case</code>. Сравнивайте целые и логические значения через <code>==</code>, а строки через <code>strings::equals</code>.</p>
 <h2 id="функции">Функции<a class="heading-anchor" href="#функции" aria-label="Ссылка на раздел">#</a></h2>
 <p>Функция объединяет действия, которые можно вызывать по имени. После имени в скобках объявляются параметры, после <code>:</code> — тип результата.</p>
 <div class="code-block" data-lang="ixion">
@@ -338,7 +343,7 @@ Ixion
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">var</span> count = <span class="tok-num">0</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">mut</span> count = <span class="tok-num">0</span>
     <span class="tok-kw">while</span> count &lt; <span class="tok-num">3</span> {
         <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(count)
         count += <span class="tok-num">1</span>
@@ -365,7 +370,7 @@ Ixion
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">var</span> total = <span class="tok-num">0</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">mut</span> total = <span class="tok-num">0</span>
     <span class="tok-kw">for</span> value : [<span class="tok-num">2</span>, <span class="tok-num">4</span>, <span class="tok-num">6</span>] {
         total += value
     }
@@ -397,10 +402,10 @@ b</code></pre>
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> original = [<span class="tok-num">1</span>, <span class="tok-num">2</span>]
-    <span class="tok-kw">const</span> extended = <span class="tok-ns">std</span>::<span class="tok-fn">append</span>(original, <span class="tok-num">3</span>)
-    <span class="tok-kw">const</span> joined = <span class="tok-ns">std</span>::<span class="tok-fn">concat</span>(extended, [<span class="tok-num">4</span>, <span class="tok-num">5</span>])
-    <span class="tok-kw">const</span> empty: <span class="tok-type">int</span>[] = []
+    <span class="tok-kw">let</span> original = [<span class="tok-num">1</span>, <span class="tok-num">2</span>]
+    <span class="tok-kw">let</span> extended = <span class="tok-ns">std</span>::<span class="tok-fn">append</span>(original, <span class="tok-num">3</span>)
+    <span class="tok-kw">let</span> joined = <span class="tok-ns">std</span>::<span class="tok-fn">concat</span>(extended, [<span class="tok-num">4</span>, <span class="tok-num">5</span>])
+    <span class="tok-kw">let</span> empty: <span class="tok-type">int</span>[] = []
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(original)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(extended)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(joined)
@@ -419,8 +424,8 @@ b</code></pre>
 0</code></pre>
 </div>
 <p><code>append</code> и <code>concat</code> возвращают новые списки. Старая версия сохраняется, даже если на неё ссылаются несколько имён. Операций <code>push</code> и <code>pop</code> с изменением исходного списка нет; компилятор предлагает перейти на неизменяемый API.</p>
-<p>Для пустого <code>[]</code> нужен контекст, из которого известен тип элементов: аннотация <code>const xs: int[] = []</code>, аргумент функции или явная специализация. Запись <code>const xs = []</code> без такого контекста не подходит. Старая форма пустого значения <code>int[]</code> не рекомендуется; <code>int[]</code> в новом коде — прежде всего запись типа.</p>
-<p>Готовые списки инвариантны: <code>int[]</code> нельзя передать как <code>float[]</code> или <code>any[]</code>. Отдельный литерал может получить ожидаемый тип <code>float[]</code> и расширить элементы при создании: <code>const xs: float[] = [1, 2]</code>.</p>
+<p>Для пустого <code>[]</code> нужен контекст, из которого известен тип элементов: аннотация <code>let xs: int[] = []</code>, аргумент функции или явная специализация. Запись <code>let xs = []</code> без такого контекста не подходит. Старая форма пустого значения <code>int[]</code> не рекомендуется; <code>int[]</code> в новом коде — прежде всего запись типа.</p>
+<p>Готовые списки инвариантны: <code>int[]</code> нельзя передать как <code>float[]</code> или <code>any[]</code>. Отдельный литерал может получить ожидаемый тип <code>float[]</code> и расширить элементы при создании: <code>let xs: float[] = [1, 2]</code>.</p>
 <h2 id="option-значение-может-отсутствовать">Option: значение может отсутствовать<a class="heading-anchor" href="#option-значение-может-отсутствовать" aria-label="Ссылка на раздел">#</a></h2>
 <p>Обращение к элементу списка может не найти значение. <code>Option[T]</code> явно описывает два исхода: <code>Option::Some(value)</code> содержит <code>T</code>, <code>Option::None</code> не содержит данных. <code>Option</code> предопределён, отдельный импорт для него не требуется.</p>
 <div class="code-block" data-lang="ixion">
@@ -438,11 +443,11 @@ b</code></pre>
 }
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> numbers = [<span class="tok-num">10</span>, <span class="tok-num">20</span>]
+    <span class="tok-kw">let</span> numbers = [<span class="tok-num">10</span>, <span class="tok-num">20</span>]
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">valueOr</span>(numbers[<span class="tok-num">0</span>], -<span class="tok-num">1</span>))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">valueOr</span>(numbers[<span class="tok-num">2</span>], -<span class="tok-num">1</span>))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">valueOr</span>(<span class="tok-ns">std</span>::<span class="tok-fn">get</span>(numbers, -<span class="tok-num">1</span>), -<span class="tok-num">1</span>))
-    <span class="tok-kw">const</span> absent: <span class="tok-type">Option</span>[<span class="tok-type">int</span>] = <span class="tok-type">Option</span>::<span class="tok-type">None</span>
+    <span class="tok-kw">let</span> absent: <span class="tok-type">Option</span>[<span class="tok-type">int</span>] = <span class="tok-type">Option</span>::<span class="tok-type">None</span>
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">valueOr</span>(absent, <span class="tok-num">99</span>))
 }</code></pre>
 </div>
@@ -459,7 +464,7 @@ b</code></pre>
 </div>
 <p>Индексы начинаются с нуля: у списка длины 2 допустимы 0 и 1. <code>numbers[index]</code> означает то же, что <code>std::get(numbers, index)</code>, и имеет тип <code>Option[int]</code>. Отрицательный индекс и выход за границы дают <code>None</code>. Неявного извлечения значения нет: сначала обработайте <code>Some</code> и <code>None</code>.</p>
 <p>Конструкция <code>case value { ... }</code> проверяет форму значения. В ветви <code>Option::Some(number)</code> имя <code>number</code> связывается с содержимым <code>Some</code>. Каждая ветвь заканчивается запятой. Подробнее шаблоны рассматриваются ниже.</p>
-<p><code>None</code> без данных не вызывают как функцию: пишите <code>Option::None</code>, а не <code>Option::None()</code>. Если нет ожидаемого типа, укажите его явно: <code>const absent = Option[int]::None</code>.</p>
+<p><code>None</code> без данных не вызывают как функцию: пишите <code>Option::None</code>, а не <code>Option::None()</code>. Если нет ожидаемого типа, укажите его явно: <code>let absent = Option[int]::None</code>.</p>
 <h3 id="безопасное-обновление">Безопасное обновление<a class="heading-anchor" href="#безопасное-обновление" aria-label="Ссылка на раздел">#</a></h3>
 <p><code>std::updated</code> возвращает <code>Some</code> нового списка при допустимом индексе и <code>None</code> за границами. Исходный список сохраняется в обоих случаях.</p>
 <div class="code-block" data-lang="ixion">
@@ -470,8 +475,8 @@ b</code></pre>
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> before = [<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>]
-    <span class="tok-kw">const</span> result = <span class="tok-ns">std</span>::<span class="tok-fn">updated</span>(before, <span class="tok-num">1</span>, <span class="tok-num">20</span>)
+    <span class="tok-kw">let</span> before = [<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>]
+    <span class="tok-kw">let</span> result = <span class="tok-ns">std</span>::<span class="tok-fn">updated</span>(before, <span class="tok-num">1</span>, <span class="tok-num">20</span>)
     <span class="tok-kw">case</span> result {
         <span class="tok-type">Option</span>::<span class="tok-type">Some</span>(after) =&gt; <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(after),
         <span class="tok-type">Option</span>::<span class="tok-type">None</span> =&gt; <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-str">&quot;Индекс за границами&quot;</span>),
@@ -501,10 +506,10 @@ b</code></pre>
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> source = [<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>]
-    <span class="tok-kw">const</span> doubled = <span class="tok-ns">std</span>::<span class="tok-fn">map</span>(source, <span class="tok-kw">lambda</span> (value) { <span class="tok-kw">return</span> value * <span class="tok-num">2</span> })
-    <span class="tok-kw">const</span> selected = <span class="tok-ns">std</span>::<span class="tok-fn">filter</span>(doubled, <span class="tok-kw">lambda</span> (value) { <span class="tok-kw">return</span> value &gt; <span class="tok-num">4</span> })
-    <span class="tok-kw">const</span> total = <span class="tok-ns">std</span>::<span class="tok-fn">fold</span>(selected, <span class="tok-num">0</span>, <span class="tok-kw">lambda</span> (sum, value) { <span class="tok-kw">return</span> sum + value })
+    <span class="tok-kw">let</span> source = [<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>]
+    <span class="tok-kw">let</span> doubled = <span class="tok-ns">std</span>::<span class="tok-fn">map</span>(source, <span class="tok-kw">lambda</span> (value) { <span class="tok-kw">return</span> value * <span class="tok-num">2</span> })
+    <span class="tok-kw">let</span> selected = <span class="tok-ns">std</span>::<span class="tok-fn">filter</span>(doubled, <span class="tok-kw">lambda</span> (value) { <span class="tok-kw">return</span> value &gt; <span class="tok-num">4</span> })
+    <span class="tok-kw">let</span> total = <span class="tok-ns">std</span>::<span class="tok-fn">fold</span>(selected, <span class="tok-num">0</span>, <span class="tok-kw">lambda</span> (sum, value) { <span class="tok-kw">return</span> sum + value })
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(source)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(doubled)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(selected)
@@ -544,8 +549,8 @@ b</code></pre>
 }
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> original = <span class="tok-type">Point</span>(<span class="tok-num">2</span>, <span class="tok-num">5</span>)
-    <span class="tok-kw">const</span> moved = <span class="tok-fn">moveRight</span>(original)
+    <span class="tok-kw">let</span> original = <span class="tok-type">Point</span>(<span class="tok-num">2</span>, <span class="tok-num">5</span>)
+    <span class="tok-kw">let</span> moved = <span class="tok-fn">moveRight</span>(original)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(original.x)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(moved.x)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(moved.y)
@@ -562,7 +567,7 @@ b</code></pre>
 5</code></pre>
 </div>
 <p><code>Point(2, 5)</code> вызывает конструктор; аргументы идут в порядке объявления полей. <code>point.x</code> читает поле. <code>with</code> создаёт новое значение, заменяя перечисленные поля и сохраняя остальные. База вычисляется один раз, новые значения — по порядку записи.</p>
-<p>Запись <code>point.x = 10</code> запрещена, в том числе если <code>point</code> объявлен через <code>var</code>. При необходимости перепривяжите имя: <code>point = point with { x = 10 }</code>.</p>
+<p>Запись <code>point.x = 10</code> запрещена, в том числе если <code>point</code> объявлен через <code>let mut</code>. При необходимости перепривяжите имя: <code>point = point with { x = 10 }</code>.</p>
 <p>Структура подходит для данных, которые существуют одновременно: у точки есть и <code>x</code>, и <code>y</code>. Для выбора одной из нескольких форм используется <code>enum</code>.</p>
 <h2 id="кортежи">Кортежи<a class="heading-anchor" href="#кортежи" aria-label="Ссылка на раздел">#</a></h2>
 <p>Кортеж похож на небольшую структуру без имён полей. Он удобен для временного возврата нескольких значений. Тип <code>(int, string)</code> содержит целое и строку. Данные извлекаются шаблоном <code>case</code>.</p>
@@ -578,14 +583,14 @@ b</code></pre>
 }
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> pair = <span class="tok-fn">describe</span>()
+    <span class="tok-kw">let</span> pair = <span class="tok-fn">describe</span>()
     <span class="tok-kw">case</span> pair {
         (count, label) =&gt; {
             <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(count)
             <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(label)
         },
     }
-    <span class="tok-kw">const</span> single = (<span class="tok-num">42</span>,)
+    <span class="tok-kw">let</span> single = (<span class="tok-num">42</span>,)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-kw">case</span> single { (value,) =&gt; value, })
 }</code></pre>
 </div>
@@ -659,7 +664,7 @@ b</code></pre>
 }
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> expression = <span class="tok-type">Expr</span>::<span class="tok-type">Add</span>(<span class="tok-type">Expr</span>::<span class="tok-type">Number</span>(<span class="tok-num">2</span>), <span class="tok-type">Expr</span>::<span class="tok-type">Number</span>(<span class="tok-num">3</span>))
+    <span class="tok-kw">let</span> expression = <span class="tok-type">Expr</span>::<span class="tok-type">Add</span>(<span class="tok-type">Expr</span>::<span class="tok-type">Number</span>(<span class="tok-num">2</span>), <span class="tok-type">Expr</span>::<span class="tok-type">Number</span>(<span class="tok-num">3</span>))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">evaluate</span>(expression))
 }</code></pre>
 </div>
@@ -694,11 +699,11 @@ b</code></pre>
 }
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> point = <span class="tok-type">Point</span>(<span class="tok-num">4</span>, <span class="tok-num">5</span>)
+    <span class="tok-kw">let</span> point = <span class="tok-type">Point</span>(<span class="tok-num">4</span>, <span class="tok-num">5</span>)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-kw">case</span> point { <span class="tok-type">Point</span> { x: x, y: y } =&gt; x + y, })
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">firstOrZero</span>([<span class="tok-num">7</span>, <span class="tok-num">8</span>]))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">firstOrZero</span>([]))
-    <span class="tok-kw">const</span> value: <span class="tok-type">Result</span>[<span class="tok-type">Option</span>[<span class="tok-type">int</span>], <span class="tok-type">string</span>] = <span class="tok-type">Result</span>::<span class="tok-type">Ok</span>(<span class="tok-type">Option</span>::<span class="tok-type">Some</span>(<span class="tok-num">12</span>))
+    <span class="tok-kw">let</span> value: <span class="tok-type">Result</span>[<span class="tok-type">Option</span>[<span class="tok-type">int</span>], <span class="tok-type">string</span>] = <span class="tok-type">Result</span>::<span class="tok-type">Ok</span>(<span class="tok-type">Option</span>::<span class="tok-type">Some</span>(<span class="tok-num">12</span>))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-kw">case</span> value {
         <span class="tok-type">Result</span>::<span class="tok-type">Ok</span>(<span class="tok-type">Option</span>::<span class="tok-type">Some</span>(number)) =&gt; number,
         <span class="tok-type">Result</span>::<span class="tok-type">Ok</span>(<span class="tok-type">Option</span>::<span class="tok-type">None</span>) =&gt; <span class="tok-num">0</span>,
@@ -764,7 +769,7 @@ b</code></pre>
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">doubleOrZero</span>(value: <span class="tok-type">Option</span>[<span class="tok-type">int</span>]): <span class="tok-type">int</span> {
-    <span class="tok-kw">const</span> result = <span class="tok-kw">case</span> value {
+    <span class="tok-kw">let</span> result = <span class="tok-kw">case</span> value {
         <span class="tok-type">Option</span>::<span class="tok-type">Some</span>(number) =&gt; {
             <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-str">&quot;Вычисляем&quot;</span>)
             number * <span class="tok-num">2</span>
@@ -827,7 +832,7 @@ b</code></pre>
   <pre tabindex="0"><code class="language-text">5
 Нельзя делить на ноль</code></pre>
 </div>
-<p><code>Option</code> подходит, когда важно только наличие значения; <code>Result</code> — когда нужно объяснить неуспех. Никакое автоматическое распространение ошибки через <code>?</code> пока не предусмотрено: используйте <code>case</code>.</p>
+<p><code>Option</code> подходит, когда важно только наличие значения. <code>Result</code> позволяет передать причину ошибки. Обрабатывайте варианты <code>Result</code> с помощью <code>case</code>.</p>
 <p><code>std::panic(&quot;сообщение&quot;)</code> предназначен для аварийного завершения, а не для обычного ожидаемого отказа. Если отсутствие данных — нормальная ситуация, верните <code>Option</code>; если есть причина ошибки — <code>Result</code>.</p>
 <h2 id="обобщённые-типы-и-функции">Обобщённые типы и функции<a class="heading-anchor" href="#обобщённые-типы-и-функции" aria-label="Ссылка на раздел">#</a></h2>
 <p>Обобщение, или generic, позволяет писать один тип или одну функцию для разных типов данных. Параметр типа записывается в квадратных скобках после имени.</p>
@@ -851,9 +856,9 @@ b</code></pre>
 }
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> box: <span class="tok-type">Box</span>[<span class="tok-type">int</span>] = <span class="tok-type">Box</span>(<span class="tok-num">42</span>)
-    <span class="tok-kw">const</span> name: <span class="tok-type">UserName</span> = <span class="tok-fn">identity</span>(<span class="tok-str">&quot;Аня&quot;</span>)
-    <span class="tok-kw">const</span> pair: <span class="tok-type">Pair</span>[<span class="tok-type">int</span>, <span class="tok-type">string</span>] = (box.value, name)
+    <span class="tok-kw">let</span> box: <span class="tok-type">Box</span>[<span class="tok-type">int</span>] = <span class="tok-type">Box</span>(<span class="tok-num">42</span>)
+    <span class="tok-kw">let</span> name: <span class="tok-type">UserName</span> = <span class="tok-fn">identity</span>(<span class="tok-str">&quot;Аня&quot;</span>)
+    <span class="tok-kw">let</span> pair: <span class="tok-type">Pair</span>[<span class="tok-type">int</span>, <span class="tok-type">string</span>] = (box.value, name)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(identity[<span class="tok-type">int</span>](box.value))
     <span class="tok-kw">case</span> pair { (number, text) =&gt; <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(text), }
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-kw">case</span> <span class="tok-fn">wrap</span>(<span class="tok-num">7</span>) { <span class="tok-type">Option</span>::<span class="tok-type">Some</span>(value) =&gt; value, <span class="tok-type">Option</span>::<span class="tok-type">None</span> =&gt; <span class="tok-num">0</span>, })
@@ -886,8 +891,8 @@ b</code></pre>
 }
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> increment: (<span class="tok-type">int</span>) =&gt; <span class="tok-type">int</span> = <span class="tok-kw">lambda</span> (value) { <span class="tok-kw">return</span> value + <span class="tok-num">1</span> }
-    <span class="tok-kw">const</span> <span class="tok-type">double</span> = <span class="tok-kw">lambda</span> (value: <span class="tok-type">int</span>): <span class="tok-type">int</span> { <span class="tok-kw">return</span> value * <span class="tok-num">2</span> }
+    <span class="tok-kw">let</span> increment: (<span class="tok-type">int</span>) =&gt; <span class="tok-type">int</span> = <span class="tok-kw">lambda</span> (value) { <span class="tok-kw">return</span> value + <span class="tok-num">1</span> }
+    <span class="tok-kw">let</span> <span class="tok-type">double</span> = <span class="tok-kw">lambda</span> (value: <span class="tok-type">int</span>): <span class="tok-type">int</span> { <span class="tok-kw">return</span> value * <span class="tok-num">2</span> }
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">applyTwice</span>(<span class="tok-num">3</span>, increment))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-type">double</span>(<span class="tok-num">4</span>))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-ns">std</span>::<span class="tok-fn">map</span>([<span class="tok-num">1</span>, <span class="tok-num">2</span>], increment))
@@ -914,8 +919,8 @@ b</code></pre>
   <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">var</span> number = <span class="tok-num">1</span>
-    <span class="tok-kw">const</span> read: () =&gt; <span class="tok-type">int</span> = <span class="tok-kw">lambda</span> () { <span class="tok-kw">return</span> number }
+    <span class="tok-kw">let</span> <span class="tok-kw">mut</span> number = <span class="tok-num">1</span>
+    <span class="tok-kw">let</span> read: () =&gt; <span class="tok-type">int</span> = <span class="tok-kw">lambda</span> () { <span class="tok-kw">return</span> number }
     number = <span class="tok-num">2</span>
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(number)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">read</span>())
@@ -930,7 +935,7 @@ b</code></pre>
   <pre tabindex="0"><code class="language-text">2
 1</code></pre>
 </div>
-<p>Менять захваченное имя внутри лямбды нельзя. Если нужен локальный счётчик самой лямбды, объявите в её теле собственный <code>var</code>. Это правило помогает читать преобразования списков: результат не зависит от незаметного изменения захваченных привязок в процессе обхода.</p>
+<p>Менять захваченное имя внутри лямбды нельзя. Если нужен локальный счётчик самой лямбды, объявите его через <code>let mut</code> в её теле. Это правило помогает читать преобразования списков: результат не зависит от незаметного изменения захваченных привязок в процессе обхода.</p>
 <h2 id="объединения-типов-и-any">Объединения типов и any<a class="heading-anchor" href="#объединения-типов-и-any" aria-label="Ссылка на раздел">#</a></h2>
 <p>Тип <code>int | string</code> означает «целое или строка». Разобрать конкретную альтернативу можно типовым шаблоном. Для бизнес-моделей с собственным смыслом вариантов обычно понятнее именованный <code>enum</code>.</p>
 <div class="code-block" data-lang="ixion">
@@ -952,7 +957,7 @@ b</code></pre>
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">describe</span>(<span class="tok-num">42</span>))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">describe</span>(<span class="tok-str">&quot;Готово&quot;</span>))
-    <span class="tok-kw">const</span> hidden: <span class="tok-type">any</span> = <span class="tok-type">Option</span>::<span class="tok-type">Some</span>(<span class="tok-num">5</span>)
+    <span class="tok-kw">let</span> hidden: <span class="tok-type">any</span> = <span class="tok-type">Option</span>::<span class="tok-type">Some</span>(<span class="tok-num">5</span>)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-kw">case</span> hidden {
         <span class="tok-type">Option</span>[<span class="tok-type">int</span>] value =&gt; <span class="tok-kw">case</span> value { <span class="tok-type">Option</span>::<span class="tok-type">Some</span>(x) =&gt; x, <span class="tok-type">Option</span>::<span class="tok-type">None</span> =&gt; <span class="tok-num">0</span>, },
         _ =&gt; -<span class="tok-num">1</span>,
@@ -996,8 +1001,8 @@ b</code></pre>
 <span class="tok-kw">use</span> &lt;domain/pricing&gt;
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> price: pricing::<span class="tok-type">Price</span> = pricing::<span class="tok-type">Price</span>(<span class="tok-num">10</span>)
-    <span class="tok-kw">const</span> result = pricing::<span class="tok-fn">addTax</span>(price)
+    <span class="tok-kw">let</span> price: pricing::<span class="tok-type">Price</span> = pricing::<span class="tok-type">Price</span>(<span class="tok-num">10</span>)
+    <span class="tok-kw">let</span> result = pricing::<span class="tok-fn">addTax</span>(price)
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(result.amount)
 }</code></pre>
 </div>
@@ -1013,25 +1018,6 @@ b</code></pre>
 <p>Экспортированный <code>enum</code> открывает свои варианты: обращение имеет вид <code>module::Type::Variant(...)</code>. Его тип с параметрами пишется <code>module::Type[int]</code>. Публичная сигнатура не должна раскрывать приватный номинальный тип; экспортируйте используемый тип через <code>pub type</code>.</p>
 <p>Локальное имя, объявленное внутри блока, не видно после этого блока. Переменные ветвей <code>case</code> тоже не выходят за свои ветви. Избегайте повторного использования одинаковых имён без необходимости — так учебный код легче читать.</p>
 <h2 id="стандартные-модули">Стандартные модули<a class="heading-anchor" href="#стандартные-модули" aria-label="Ссылка на раздел">#</a></h2>
-<h3 id="args-и-fs-аргументы-программы-и-файлы">Args и fs: аргументы программы и файлы<a class="heading-anchor" href="#args-и-fs-аргументы-программы-и-файлы" aria-label="Ссылка на раздел">#</a></h3>
-<p><code>use &lt;args&gt;</code> предоставляет аргументы, переданные после имени <code>.ix</code>-файла: <code>args::count()</code> возвращает их количество, <code>args::get(index)</code> — значение по нулевому индексу или пустую строку, если индекс вне диапазона.</p>
-<p><code>use &lt;fs&gt;</code> предоставляет операции для CLI-инструментов: <code>exists(path)</code>, <code>isSimpleName(value)</code>, <code>isDirectory(path)</code>, <code>readText(path)</code>, <code>writeText(path, contents)</code>, <code>createDirectories(path)</code>, <code>copyFile(source, destination)</code>, <code>copyTree(source, destination)</code>, <code>list(path)</code> и <code>join(left, right)</code>. <code>list</code> возвращает имена непосредственных элементов каталога одной строкой на элемент. Ошибки чтения и записи приводят к runtime-ошибке; проверяйте путь через <code>exists</code>/<code>isDirectory</code>, если ошибка ожидаема.</p>
-<div class="code-block" data-lang="ixion">
-  <div class="code-block-bar">
-    <span class="code-lang">Ixion</span>
-    <button class="code-copy" type="button" aria-label="Копировать" data-copied-label="Скопировано" data-failed-label="Не удалось">Копировать</button>
-  </div>
-  <pre tabindex="0"><code class="language-ixion"><span class="tok-kw">use</span> &lt;<span class="tok-ns">std</span>&gt;
-<span class="tok-kw">use</span> &lt;<span class="tok-ns">args</span>&gt;
-<span class="tok-kw">use</span> &lt;<span class="tok-ns">fs</span>&gt;
-
-<span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">if</span> <span class="tok-ns">args</span>::<span class="tok-fn">count</span>() &gt; <span class="tok-num">0</span> {
-        <span class="tok-kw">const</span> file = <span class="tok-ns">args</span>::<span class="tok-fn">get</span>(<span class="tok-num">0</span>)
-        <span class="tok-kw">if</span> <span class="tok-ns">fs</span>::<span class="tok-fn">exists</span>(file) { <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-ns">fs</span>::<span class="tok-fn">readText</span>(file)) }
-    }
-}</code></pre>
-</div>
 <h3 id="std-вывод-и-работа-с-данными">Std: вывод и работа с данными<a class="heading-anchor" href="#std-вывод-и-работа-с-данными" aria-label="Ссылка на раздел">#</a></h3>
 <p><code>use &lt;std&gt;</code> подключает <code>std::print</code>, <code>std::println</code>, <code>std::len</code> и функциональный API списков. <code>print</code> не добавляет перенос строки; <code>println</code> добавляет. <code>len</code> поддерживает список и строку. Печатать можно любые значения, но представление структур и ADT предназначено для диагностики, а не для сохранения данных в файл.</p>
 <p><code>std::readLine</code> присутствует в текущем runtime, но его nullable JVM-контракт ещё не переведён на безопасный <code>Option</code>. Это не образец нового API; учебные программы пока используют заранее заданные входные данные.</p>
@@ -1069,7 +1055,7 @@ true
 <h3 id="http-сетевые-запросы">Http: сетевые запросы<a class="heading-anchor" href="#http-сетевые-запросы" aria-label="Ссылка на раздел">#</a></h3>
 <p><code>use &lt;http&gt;</code> открывает функции модуля HTTP. Он вызывает внешнюю систему, поэтому результат зависит от сети; такие вызовы не входят в воспроизводимые учебные примеры выше.</p>
 <div class="table-wrap"><table><thead><tr><th class="align-left">Функция</th><th class="align-left">Аргументы</th><th class="align-left">Результат</th></tr></thead><tbody><tr><td class="align-left"><code>get</code>, <code>delete</code></td><td class="align-left"><code>url: string</code></td><td class="align-left">Тело ответа <code>string</code></td></tr><tr><td class="align-left"><code>post</code>, <code>put</code>, <code>patch</code></td><td class="align-left"><code>url: string, body: string</code></td><td class="align-left">Тело ответа <code>string</code></td></tr><tr><td class="align-left"><code>request</code></td><td class="align-left"><code>method: string, url: string, body: string</code></td><td class="align-left">Тело ответа <code>string</code></td></tr><tr><td class="align-left"><code>status</code></td><td class="align-left"><code>method: string, url: string, body: string</code></td><td class="align-left">HTTP-код <code>int</code></td></tr><tr><td class="align-left"><code>urlEncode</code></td><td class="align-left"><code>value: string</code></td><td class="align-left">Кодированная строка</td></tr></tbody></table></div>
-<p>Например, вызов имеет вид <code>http::get(&quot;https://example.com&quot;)</code>. Текущее имя функции статуса — <code>status</code>, а не <code>requestStatus</code> из старого руководства. Модуль пока не оборачивает сетевые исключения в <code>Result</code> автоматически.</p>
+<p>Например, вызов имеет вид <code>http::get(&quot;https://example.com&quot;)</code>. Сетевые ошибки приводят к исключению.</p>
 <h3 id="async-фоновые-действия">Async: фоновые действия<a class="heading-anchor" href="#async-фоновые-действия" aria-label="Ссылка на раздел">#</a></h3>
 <p><code>use &lt;async&gt;</code> предоставляет запуск лямбды в отдельном потоке. <code>async::run</code> принимает лямбду без аргументов и возвращает идентификатор задачи <code>int</code>. Для действия используйте лямбду с результатом <code>unit</code>.</p>
 <div class="table-wrap"><table><thead><tr><th class="align-left">Функция</th><th class="align-left">Действие</th></tr></thead><tbody><tr><td class="align-left"><code>run(task)</code></td><td class="align-left">Запустить действие в фоне</td></tr><tr><td class="align-left"><code>runDelayed(delayMs, task)</code></td><td class="align-left">Запустить после задержки</td></tr><tr><td class="align-left"><code>isRunning(taskId)</code></td><td class="align-left">Проверить, работает ли поток</td></tr><tr><td class="align-left"><code>await(taskId)</code></td><td class="align-left">Дождаться завершения</td></tr><tr><td class="align-left"><code>cancel(taskId)</code></td><td class="align-left">Запросить прерывание потока</td></tr><tr><td class="align-left"><code>sleep(ms)</code></td><td class="align-left">Приостановить текущий поток</td></tr></tbody></table></div>
@@ -1114,11 +1100,11 @@ true
 }
 
 <span class="tok-kw">def</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">const</span> tasks = [
-        <span class="tok-type">Task</span>(<span class="tok-str">&quot;Изучить const&quot;</span>, <span class="tok-type">Status</span>::<span class="tok-type">Done</span>),
+    <span class="tok-kw">let</span> tasks = [
+        <span class="tok-type">Task</span>(<span class="tok-str">&quot;Изучить let&quot;</span>, <span class="tok-type">Status</span>::<span class="tok-type">Done</span>),
         <span class="tok-type">Task</span>(<span class="tok-str">&quot;Разобраться с case&quot;</span>, <span class="tok-type">Status</span>::<span class="tok-type">Open</span>)
     ]
-    <span class="tok-kw">const</span> completed = <span class="tok-ns">std</span>::<span class="tok-fn">map</span>(tasks, <span class="tok-kw">lambda</span> (task) { <span class="tok-kw">return</span> <span class="tok-fn">complete</span>(task) })
+    <span class="tok-kw">let</span> completed = <span class="tok-ns">std</span>::<span class="tok-fn">map</span>(tasks, <span class="tok-kw">lambda</span> (task) { <span class="tok-kw">return</span> <span class="tok-fn">complete</span>(task) })
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">countDone</span>(tasks))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-fn">countDone</span>(completed))
     <span class="tok-ns">std</span>::<span class="tok-fn">println</span>(<span class="tok-ns">std</span>::<span class="tok-fn">len</span>(<span class="tok-ns">std</span>::<span class="tok-fn">filter</span>(tasks, <span class="tok-kw">lambda</span> (task) { <span class="tok-kw">return</span> <span class="tok-fn">isDone</span>(task) })))
@@ -1137,12 +1123,12 @@ true
   <pre tabindex="0"><code class="language-text">1
 2
 1
-Изучить const</code></pre>
+Изучить let</code></pre>
 </div>
 <p>Обратите внимание на <code>tasks</code> и <code>completed</code>: старые данные остались доступными. Состояние задачи разбирается через варианты, а отсутствие первой задачи — через <code>Option</code>. Изменение данных выражено возвращаемыми значениями функций.</p>
 <h2 id="частые-ошибки">Частые ошибки<a class="heading-anchor" href="#частые-ошибки" aria-label="Ссылка на раздел">#</a></h2>
-<h3 id="нельзя-присвоить-const">«Нельзя присвоить const»<a class="heading-anchor" href="#нельзя-присвоить-const" aria-label="Ссылка на раздел">#</a></h3>
-<p>Если нужно переприсваивание, используйте локальный <code>var</code>. Для коллекции или структуры создавайте новое значение: замена <code>const</code> на <code>var</code> не разрешает запись в поле или индекс.</p>
+<h3 id="переприсваивание-неизменяемой-привязки"><span id="нельзя-присвоить-const"></span>Переприсваивание неизменяемой привязки<a class="heading-anchor" href="#переприсваивание-неизменяемой-привязки" aria-label="Ссылка на раздел">#</a></h3>
+<p>Если нужно переприсваивание, объявите локальную привязку через <code>let mut</code>. Чтобы обновить поле структуры или элемент списка, создайте новое значение.</p>
 <h3 id="не-удаётся-вывести-тип">«Не удаётся вывести тип»<a class="heading-anchor" href="#не-удаётся-вывести-тип" aria-label="Ссылка на раздел">#</a></h3>
 <p>Частые причины — пустой список и вариант без данных. Добавьте контекст:</p>
 <div class="code-block" data-lang="text">
@@ -1150,9 +1136,9 @@ true
     <span class="code-lang">Текст</span>
     <button class="code-copy" type="button" aria-label="Копировать" data-copied-label="Скопировано" data-failed-label="Не удалось">Копировать</button>
   </div>
-  <pre tabindex="0"><code class="language-text">const values: int[] = []
-const absent: Option[int] = Option::None
-const another = Option[string]::None</code></pre>
+  <pre tabindex="0"><code class="language-text">let values: int[] = []
+let absent: Option[int] = Option::None
+let another = Option[string]::None</code></pre>
 </div>
 <p>Не заменяйте неизвестный тип на <code>any</code> автоматически: так легко потерять полезные проверки и перенести ошибку на последующую обработку.</p>
 <h3 id="case-не-покрывает-все-значения">«Case не покрывает все значения»<a class="heading-anchor" href="#case-не-покрывает-все-значения" aria-label="Ссылка на раздел">#</a></h3>
@@ -1169,15 +1155,12 @@ const another = Option[string]::None</code></pre>
 <ul><li><code>Unsupported class file</code> или несовместимость Gradle/JDK: проверьте <code>JAVA_HOME</code> и запустите сборку на JDK 21.</li><li><code>ClassNotFoundException</code> при самостоятельном запуске JAR: используйте документационный Gradle-скрипт, который собирает runtime classpath.</li><li>Файл или модуль не найден: проверьте текущий каталог, регистр имён и путь <code>use &lt;domain/pricing&gt;</code> относительно корня проекта.</li><li>Непонятная ошибка разбора: проверьте запятые, парность скобок и наличие выражения после <code>return</code>.</li></ul>
 <p>При сообщении об ошибке сохраняйте минимальный исходник, полный текст диагностики, версию JDK и команду запуска. Это помогает отличить ошибку программы от ограничения или дефекта компилятора.</p>
 <h2 id="ограничения-текущей-версии">Ограничения текущей версии<a class="heading-anchor" href="#ограничения-текущей-версии" aria-label="Ссылка на раздел">#</a></h2>
-<p>Реализованы JVM- и Java-исполнение нового ядра, неизменяемые произведения и списки, generic/рекурсивные ADT, <code>Option</code>/<code>Result</code>, вложенные шаблоны, guards и проверка полноты. При этом работа над целевой редакцией продолжается:</p>
-<ul><li>Структурное равенство и хеширование данных ещё не реализованы. Не используйте <code>==</code> для структур, ADT, кортежей и списков; извлекайте нужные поля и сравнивайте их.</li><li>Полная инициализация верхнеуровневых <code>const</code> ещё не завершена. Держите рабочие значения внутри функций.</li><li>Универсальные адаптеры nullable/изменяемых JVM-объектов и внешних ресурсов остаются в плане. Гарантии новых списков не распространяются на произвольный внешний объект, который можно получить из старого native API.</li><li>Различающее сопоставление потенциально совпадающих generic-unions ограничено диагностикой <code>pattern.overlapping_generic_union</code>.</li><li>У Java-генератора остаётся ограничение некоторых <code>case</code>-блоков: возврат имени локальной константы, объявленной в этом же блоке, последним выражением может привести к ошибке сгенерированного Java. До исправления вычисляйте итоговое выражение напрямую, как в примере блока ветви выше.</li><li>Часть старого синтаксиса ещё принимается для миграции. Новому коду стоит следовать формам из этого руководства. Диапазоны <code>..</code> и возведение в степень <code>**</code> из целевой спецификации не входят в проверенный набор операций этого учебника.</li><li>Нет обещания полноценной поддержки Go, оптимизации хвостовой рекурсии, автоматического <code>?</code>, классов типов, GADT, изменяемых builders, Map/Set и гарантированной сложности persistent-коллекций.</li></ul>
-<p>Полное текущее состояние фиксируется в <span class="doc-link-missing" title="Документ ещё не опубликован">статусе реализации</span>. Этот раздел помогает выбрать доступную конструкцию, пока язык развивается.</p>
+<ul><li>Чтобы сравнить структуры, ADT, кортежи или списки, извлеките нужные поля или элементы и сравните их по отдельности.</li><li>Различающее сопоставление потенциально совпадающих generic-unions ограничено диагностикой <code>pattern.overlapping_generic_union</code>.</li><li>При генерации Java вычисляйте итоговое выражение ветви <code>case</code> напрямую, как в примере выше. Возврат локальной привязки из блока этой ветви может привести к ошибке компиляции Java.</li></ul>
 <h2 id="упражнения-и-памятка">Упражнения и памятка<a class="heading-anchor" href="#упражнения-и-памятка" aria-label="Ссылка на раздел">#</a></h2>
 <h3 id="попробуйте-самостоятельно">Попробуйте самостоятельно<a class="heading-anchor" href="#попробуйте-самостоятельно" aria-label="Ссылка на раздел">#</a></h3>
 <ol><li>Измените первую программу так, чтобы она вывела две строки: имя и приветствие.</li><li>Напишите <code>max(left: int, right: int): int</code>, возвращающую большее число через <code>if</code>.</li><li>Посчитайте сумму списка циклом, затем перепишите решение через <code>fold</code>.</li><li>Напишите <code>last(values: int[]): Option[int]</code>, используя <code>len</code> и безопасную индексацию.</li><li>Создайте <code>Rectangle</code> с шириной и высотой; напишите функцию, возвращающую новую структуру с увеличенной шириной через <code>with</code>.</li><li>Добавьте к дереву <code>Expr</code> вариант умножения. Обновите <code>evaluate</code> и посмотрите, какую диагностику выдаёт компилятор, если забыть новую ветвь.</li><li>Напишите <code>firstPositive(values: int[]): Option[int]</code> через рекурсивные шаблоны <code>[]</code> и <code>[first, ..rest]</code>.</li><li>Измените учебный проект: добавьте вариант <code>Status::Cancelled</code> и явно определите, как его обрабатывают <code>complete</code>, <code>isDone</code> и <code>countDone</code>.</li></ol>
 <h3 id="короткая-памятка">Короткая памятка<a class="heading-anchor" href="#короткая-памятка" aria-label="Ссылка на раздел">#</a></h3>
-<div class="table-wrap"><table><thead><tr><th class="align-left">Задача</th><th class="align-left">Форма</th></tr></thead><tbody><tr><td class="align-left">Сохранить значение</td><td class="align-left"><code>const name = value</code></td></tr><tr><td class="align-left">Переприсваивать локальное имя</td><td class="align-left"><code>var count = 0</code></td></tr><tr><td class="align-left">Объявить функцию</td><td class="align-left"><code>def f(value: int): int { return value }</code></td></tr><tr><td class="align-left">Объявить структуру</td><td class="align-left"><code>type Point = struct { x: int, y: int }</code></td></tr><tr><td class="align-left">Обновить структуру</td><td class="align-left"><code>point with { x = 10 }</code></td></tr><tr><td class="align-left">Объявить варианты</td><td class="align-left"><code>type State = enum { Idle, Busy(value: int), }</code></td></tr><tr><td class="align-left">Представить отсутствие</td><td class="align-left"><code>Option[T]</code></td></tr><tr><td class="align-left">Представить ожидаемую ошибку</td><td class="align-left"><code>Result[T, E]</code></td></tr><tr><td class="align-left">Прочитать элемент списка</td><td class="align-left"><code>values[index]</code>, затем <code>case</code></td></tr><tr><td class="align-left">Вернуть функцию как значение</td><td class="align-left"><code>lambda (x: int): int { return x + 1 }</code></td></tr><tr><td class="align-left">Подключить модуль</td><td class="align-left"><code>use &lt;domain/pricing&gt;</code></td></tr><tr><td class="align-left">Экспортировать объявление</td><td class="align-left"><code>pub def ...</code>, <code>pub type ...</code></td></tr></tbody></table></div>
-<p>Для дальнейшего чтения: <span class="doc-link-missing" title="Документ ещё не опубликован">ADT и сопоставление</span>, <span class="doc-link-missing" title="Документ ещё не опубликован">подробности списков</span>, <a href="../spec/specification.ru.html">целевая спецификация</a>.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Задача</th><th class="align-left">Форма</th></tr></thead><tbody><tr><td class="align-left">Сохранить значение</td><td class="align-left"><code>let name = value</code></td></tr><tr><td class="align-left">Переприсваивать локальное имя</td><td class="align-left"><code>let mut count = 0</code></td></tr><tr><td class="align-left">Объявить функцию</td><td class="align-left"><code>def f(value: int): int { return value }</code></td></tr><tr><td class="align-left">Объявить структуру</td><td class="align-left"><code>type Point = struct { x: int, y: int }</code></td></tr><tr><td class="align-left">Обновить структуру</td><td class="align-left"><code>point with { x = 10 }</code></td></tr><tr><td class="align-left">Объявить варианты</td><td class="align-left"><code>type State = enum { Idle, Busy(value: int), }</code></td></tr><tr><td class="align-left">Представить отсутствие</td><td class="align-left"><code>Option[T]</code></td></tr><tr><td class="align-left">Представить ожидаемую ошибку</td><td class="align-left"><code>Result[T, E]</code></td></tr><tr><td class="align-left">Прочитать элемент списка</td><td class="align-left"><code>values[index]</code>, затем <code>case</code></td></tr><tr><td class="align-left">Вернуть функцию как значение</td><td class="align-left"><code>lambda (x: int): int { return x + 1 }</code></td></tr><tr><td class="align-left">Подключить модуль</td><td class="align-left"><code>use &lt;domain/pricing&gt;</code></td></tr><tr><td class="align-left">Экспортировать объявление</td><td class="align-left"><code>pub def ...</code>, <code>pub type ...</code></td></tr></tbody></table></div>
     </article>
     <nav class="doc-next" aria-label="Дальше">
       <a href="../spec/specification.ru.html">
@@ -1190,7 +1173,7 @@ const another = Option[string]::None</code></pre>
   </main>
   <aside class="docs-aside"><p class="page-toc-title">На этой странице</p>
   <nav class="page-toc" aria-label="На этой странице">
-    <a href="#подготовка-и-запуск">Подготовка и запуск</a><a href="#первая-программа">Первая программа</a><a href="#как-читать-код">Как читать код</a><a href="#значения-и-базовые-типы">Значения и базовые типы</a><a href="#имена-const-и-var">Имена: const и var</a><a href="#операторы-и-условия">Операторы и условия</a><a href="#функции">Функции</a><a href="#циклы">Циклы</a><a href="#неизменяемые-списки">Неизменяемые списки</a><a href="#option-значение-может-отсутствовать">Option: значение может отсутствовать</a><a href="#функциональные-операции-со-списками">Функциональные операции со списками</a><a href="#структуры-и-обновление-with">Структуры и обновление with</a><a href="#кортежи">Кортежи</a><a href="#enum-несколько-форм-одного-типа">Enum: несколько форм одного типа</a><a href="#case-и-шаблоны">Case и шаблоны</a><a href="#result-ожидаемые-ошибки">Result: ожидаемые ошибки</a><a href="#обобщённые-типы-и-функции">Обобщённые типы и функции</a><a href="#лямбды-и-функции-как-значения">Лямбды и функции как значения</a><a href="#объединения-типов-и-any">Объединения типов и any</a><a href="#модули-и-несколько-файлов">Модули и несколько файлов</a><a href="#стандартные-модули">Стандартные модули</a><a href="#учебный-проект-список-задач">Учебный проект: список задач</a><a href="#частые-ошибки">Частые ошибки</a><a href="#ограничения-текущей-версии">Ограничения текущей версии</a><a href="#упражнения-и-памятка">Упражнения и памятка</a>
+    <a href="#подготовка-и-запуск">Подготовка и запуск</a><a href="#первая-программа">Первая программа</a><a href="#как-читать-код">Как читать код</a><a href="#значения-и-базовые-типы">Значения и базовые типы</a><a href="#привязки-let-и-let-mut">Привязки let и let mut</a><a href="#операторы-и-условия">Операторы и условия</a><a href="#функции">Функции</a><a href="#циклы">Циклы</a><a href="#неизменяемые-списки">Неизменяемые списки</a><a href="#option-значение-может-отсутствовать">Option: значение может отсутствовать</a><a href="#функциональные-операции-со-списками">Функциональные операции со списками</a><a href="#структуры-и-обновление-with">Структуры и обновление with</a><a href="#кортежи">Кортежи</a><a href="#enum-несколько-форм-одного-типа">Enum: несколько форм одного типа</a><a href="#case-и-шаблоны">Case и шаблоны</a><a href="#result-ожидаемые-ошибки">Result: ожидаемые ошибки</a><a href="#обобщённые-типы-и-функции">Обобщённые типы и функции</a><a href="#лямбды-и-функции-как-значения">Лямбды и функции как значения</a><a href="#объединения-типов-и-any">Объединения типов и any</a><a href="#модули-и-несколько-файлов">Модули и несколько файлов</a><a href="#стандартные-модули">Стандартные модули</a><a href="#учебный-проект-список-задач">Учебный проект: список задач</a><a href="#частые-ошибки">Частые ошибки</a><a href="#ограничения-текущей-версии">Ограничения текущей версии</a><a href="#упражнения-и-памятка">Упражнения и памятка</a>
   </nav></aside>
 </div>
     <footer class="docs-footer">

@@ -10,6 +10,7 @@
     <meta property="og:type" content="article" />
     <title>Документация Ixion — Ixion</title>
     <link rel="icon" type="image/png" href="../assets/ixion-planet.png" />
+    <script src="../assets/theme.js"></script>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../assets/docs.css" />
   </head>
@@ -20,13 +21,15 @@
     <a class="brand" href="../index.html" aria-label="Ixion — Главная">
       <img src="../assets/ixion-logo.png" alt="ixion" width="126" height="42" />
     </a>
-    <nav class="docs-nav" aria-label="Основная навигация">
-      <a href="../docs/ru.html">Руководство</a>
-      <a href="../spec/specification.ru.html">Спецификация</a>
-      <a href="../spec/grammar.html">Грамматика</a>
-      <a class="docs-github" href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    </nav>
-    
+    <div class="docs-header-controls">
+      <nav class="docs-nav" aria-label="Основная навигация">
+        <a href="../docs/ru.html">Руководство</a>
+        <a href="../spec/specification.ru.html">Спецификация</a>
+        <a href="../spec/grammar.html">Грамматика</a>
+        <a class="docs-github" href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <button class="theme-switch" type="button" role="switch" aria-label="Тёмная тема" aria-checked="false" hidden></button>
+    </div>
   </header>
 </div>
     
@@ -61,7 +64,7 @@
       <h2>Грамматика</h2>
       <p>Полная синтаксическая грамматика языка в нотации EBNF. Удобный справочник с прямыми ссылками на каждое правило.</p>
       <span class="card-foot">
-        <span class="card-tags"><span>EBNF</span><span>73 правила</span></span>
+        <span class="card-tags"><span>EBNF</span><span>74 правила</span></span>
         <span class="card-arrow" aria-hidden="true">↗</span>
       </span>
     </a>
@@ -87,6 +90,7 @@
     <div class="quick-links">
       <a href="ru.html#первая-программа">Первая программа</a>
       <a href="ru.html#значения-и-базовые-типы">Базовые типы</a>
+      <a href="ru.html#привязки-let-и-let-mut">Привязки let и let mut</a>
       <a href="ru.html#структуры-и-обновление-with">Структуры</a>
       <a href="ru.html#enum-несколько-форм-одного-типа">Enum</a>
       <a href="ru.html#case-и-шаблоны">Case и шаблоны</a>

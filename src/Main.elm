@@ -61,6 +61,11 @@ docsUrl =
     "docs/index.html"
 
 
+guideUrl : String
+guideUrl =
+    "docs/ru.html"
+
+
 specUrl : String
 specUrl =
     "spec/specification.ru.html"
@@ -98,10 +103,15 @@ view : Model -> Html Msg
 view model =
     div []
         [ a [ href "#main", class "skip-link" ] [ text "К содержимому" ]
-        , header [ class "site-header wrap" ]
+        , header [ class "site-header home-header wrap" ]
             [ a [ href "#", class "brand", attribute "aria-label" "Ixion — главная" ] [ img [ src "assets/ixion-logo.png", alt "ixion", width 126, height 42 ] [] ]
             , nav [ attribute "aria-label" "Основная навигация" ]
-                [ link "#examples" "Примеры", link docsUrl "Документация", link specUrl "Спецификация", a [ href repo, class "github-link" ] [ text "GitHub ↗" ] ]
+                [ link "#examples" "Примеры"
+                , link docsUrl "Документация"
+                , link specUrl "Спецификация"
+                , a [ href repo, class "github-link" ] [ text "GitHub ↗" ]
+                ]
+            , button [ type_ "button", class "theme-switch", attribute "role" "switch", attribute "aria-label" "Тёмная тема", attribute "aria-checked" "false", hidden True ] []
             ]
         , main_ [ id "main" ]
             [ section [ class "hero wrap" ]
@@ -149,7 +159,7 @@ view model =
                     , p [] [ text "Руководство для начинающих, нормативная спецификация и грамматика языка." ]
                     ]
                 , div [ class "docs-cards" ]
-                    [ docsCard "01" "Руководство" "Пошаговое введение: от первой программы до обобщённых типов и модулей." "docs/ru.html" [ "RU", "25 разделов" ]
+                    [ docsCard "01" "Руководство" "Пошаговое введение: от первой программы до обобщённых типов и модулей." guideUrl [ "RU", "25 разделов" ]
                     , docsCard "02" "Спецификация" "Нормативный контракт Core 1.0: система типов, вычисление, грамматика." specUrl [ "RU", "EN" ]
                     , docsCard "03" "Грамматика" "Полная синтаксическая грамматика языка в нотации EBNF." grammarUrl [ "EBNF" ]
                     ]
@@ -158,7 +168,7 @@ view model =
                 [ img [ src "assets/ixion-planet.png", alt "", width 72, height 72 ] []
                 , h2 [] [ text "Начните писать на Ixion" ]
                 , p [] [ text "Откройте руководство, соберите компилятор и запустите первую программу." ]
-                , a [ href docsUrl, class "button primary" ] [ text "Открыть руководство", span [] [ text "↗" ] ]
+                , a [ href guideUrl, class "button primary" ] [ text "Открыть руководство", span [] [ text "↗" ] ]
                 ]
             , footer [ class "site-footer wrap" ]
                 [ span [ class "footer-brand" ] [ text "ixion" ]
@@ -217,7 +227,7 @@ exampleDescription example =
             "enum задаёт варианты данных. case разбирает их и возвращает значение. Компилятор проверяет полноту ветвей."
 
         Records ->
-            "Поля структуры неизменяемы. with создаёт новое значение с изменёнными полями."
+            "let связывает имя со значением без возможности переприсваивания. with создаёт новую структуру с изменёнными полями."
 
         Functions ->
             "Функция map принимает значение и функцию преобразования. Параметры A и B задают типы входа и результата."
@@ -253,13 +263,13 @@ exampleCode : Example -> String
 exampleCode example =
     case example of
         Matching ->
-            "use <std>\n\ntype Expr = enum {\n    Number(value: int),\n    Add(left: Expr, right: Expr),\n}\n\ndef eval(expr: Expr): int {\n    return case expr {\n        Expr::Number(n) => n,\n        Expr::Add(a, b) => eval(a) + eval(b),\n    }\n}\n\ndef main() {\n    const expr = Expr::Add(\n        Expr::Number(20), Expr::Number(22)\n    )\n    std::println(eval(expr))\n}"
+            "use <std>\n\ntype Expr = enum {\n    Number(value: int),\n    Add(left: Expr, right: Expr),\n}\n\ndef eval(expr: Expr): int {\n    return case expr {\n        Expr::Number(n) => n,\n        Expr::Add(a, b) => eval(a) + eval(b),\n    }\n}\n\ndef main() {\n    let expr = Expr::Add(\n        Expr::Number(20), Expr::Number(22)\n    )\n    std::println(eval(expr))\n}"
 
         Records ->
-            "use <std>\n\ntype Point = struct { x: int, y: int }\n\ndef move(point: Point): Point {\n    return point with { x = point.x + 10 }\n}\n\ndef main() {\n    const origin = Point(1, 2)\n    const moved = move(origin)\n\n    // origin.x всё ещё равен 1\n    std::println(moved.x)\n}"
+            "use <std>\n\ntype Point = struct { x: int, y: int }\n\ndef move(point: Point): Point {\n    return point with { x = point.x + 10 }\n}\n\ndef main() {\n    let origin = Point(1, 2)\n    let moved = move(origin)\n\n    // origin.x всё ещё равен 1\n    std::println(moved.x)\n}"
 
         Functions ->
-            "use <std>\n\ndef map[A, B](value: A, f: (A) => B): B {\n    return f(value)\n}\n\ndef main() {\n    const double: (int) => int =\n        lambda (n) { return n * 2 }\n\n    const answer = map(21, double)\n    std::println(answer)\n}"
+            "use <std>\n\ndef map[A, B](value: A, f: (A) => B): B {\n    return f(value)\n}\n\ndef main() {\n    let double: (int) => int =\n        lambda (n) { return n * 2 }\n\n    let answer = map(21, double)\n    std::println(answer)\n}"
 
 
 highlight : String -> List (Html Msg)
@@ -293,10 +303,10 @@ highlightTokens chars =
                         String.fromList (first :: wordChars)
 
                     kind =
-                        if List.member word [ "use", "type", "enum", "struct", "def", "return", "case", "const", "var", "with", "lambda", "if" ] then
+                        if List.member word [ "case", "def", "else", "enum", "false", "for", "if", "lambda", "let", "mut", "never", "new", "pub", "return", "struct", "true", "type", "use", "while", "with" ] then
                             "syntax-keyword"
 
-                        else if Char.isUpper first || List.member word [ "int", "string", "float" ] then
+                        else if Char.isUpper first || List.member word [ "any", "bool", "char", "double", "float", "int", "string", "unit", "void" ] then
                             "syntax-type"
 
                         else

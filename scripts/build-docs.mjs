@@ -96,7 +96,7 @@ const highlightWith = (source, regex, classify) => {
 };
 
 const IXION_RE =
-  /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(use|type|enum|struct|def|return|case|const|var|with|lambda|if|else|while|for|pub|true|false)\b|\b(int|float|double|bool|char|string|unit|never|any)\b|\b(std|args|fs|strings|http|async)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b(\d+(?:\.\d+)?[fFdD]?)\b|\b([a-z_][A-Za-z0-9_]*)(?=\s*\()/g;
+  /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(case|def|else|enum|false|for|if|lambda|let|mut|never|new|pub|return|struct|true|type|use|while|with)\b|\b(any|bool|char|double|float|int|string|unit|void)\b|\b(std|strings|http|http_server|async|json)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b(\d+(?:\.\d+)?[fFdD]?)\b|\b([a-z_][A-Za-z0-9_]*)(?=\s*\()/g;
 
 const highlightIxion = (source) =>
   highlightWith(source, IXION_RE, (match) => {
@@ -570,11 +570,25 @@ const renderTable = (block, context) => {
   return `<div class="table-wrap"><table><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table></div>`;
 };
 
+// Keep public fragment URLs for sections and productions that moved.
+const previousAnchors = new Map([
+  ["привязки-let-и-let-mut", "имена-const-и-var"],
+  ["переприсваивание-неизменяемой-привязки", "нельзя-присвоить-const"],
+  ["203-контракты-операций", "204-контракты-операций"],
+  ["prod-module_binding_decl", "prod-const_decl"],
+  ["prod-binding_decl", "prod-var_decl"],
+]);
+
+const renderPreviousAnchor = (id) => {
+  const previous = previousAnchors.get(id);
+  return previous ? `<span id="${previous}"></span>` : "";
+};
+
 const renderBlock = (block, context) => {
   switch (block.type) {
     case "heading": {
       const tag = `h${block.level}`;
-      return `<${tag} id="${block.id}">${renderInline(block.text, context)}<a class="heading-anchor" href="#${block.id}" aria-label="${escapeHtml(context.anchorLabel)}">#</a></${tag}>`;
+      return `<${tag} id="${block.id}">${renderPreviousAnchor(block.id)}${renderInline(block.text, context)}<a class="heading-anchor" href="#${block.id}" aria-label="${escapeHtml(context.anchorLabel)}">#</a></${tag}>`;
     }
     case "paragraph":
       return `<p${block.lead ? ' class="doc-lead"' : ""}>${renderInline(block.text, context)}</p>`;
@@ -607,6 +621,7 @@ const UI = {
     menu: "Содержание",
     closeMenu: "Закрыть меню",
     navLabel: "Основная навигация",
+    darkTheme: "Тёмная тема",
     home: "Главная",
     guide: "Руководство",
     spec: "Спецификация",
@@ -635,6 +650,7 @@ const UI = {
     menu: "Contents",
     closeMenu: "Close menu",
     navLabel: "Main navigation",
+    darkTheme: "Dark theme",
     home: "Home",
     guide: "Guide (RU)",
     spec: "Specification",
@@ -669,25 +685,27 @@ const headerNav = (lang, active, prefix, hasSidebar) => {
       : `${prefix}spec/specification.ru.html`;
   const grammarHref = `${prefix}spec/grammar.html`;
   const activeClass = (key) => (active === key ? ' class="active"' : "");
+  const menuToggle = hasSidebar
+    ? `
+      <button class="docs-menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
+        <span aria-hidden="true">☰</span> ${ui.menu}
+      </button>`
+    : "";
 
   return `<div class="docs-header-bar">
   <header class="site-header docs-header wrap">
     <a class="brand" href="${prefix}index.html" aria-label="Ixion — ${ui.home}">
       <img src="${prefix}assets/ixion-logo.png" alt="ixion" width="126" height="42" />
     </a>
-    <nav class="docs-nav" aria-label="${ui.navLabel}">
-      <a href="${guideHref}"${activeClass("guide")}>${ui.guide}</a>
-      <a href="${specHref}"${activeClass("spec")}>${ui.spec}</a>
-      <a href="${grammarHref}"${activeClass("grammar")}>${ui.grammar}</a>
-      <a class="docs-github" href="${REPO}" target="_blank" rel="noopener noreferrer">${ui.github}</a>
-    </nav>
-    ${
-      hasSidebar
-        ? `<button class="docs-menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
-      <span aria-hidden="true">☰</span> ${ui.menu}
-    </button>`
-        : ""
-    }
+    <div class="docs-header-controls">
+      <nav class="docs-nav" aria-label="${ui.navLabel}">
+        <a href="${guideHref}"${activeClass("guide")}>${ui.guide}</a>
+        <a href="${specHref}"${activeClass("spec")}>${ui.spec}</a>
+        <a href="${grammarHref}"${activeClass("grammar")}>${ui.grammar}</a>
+        <a class="docs-github" href="${REPO}" target="_blank" rel="noopener noreferrer">${ui.github}</a>
+      </nav>${menuToggle}
+      <button class="theme-switch" type="button" role="switch" aria-label="${ui.darkTheme}" aria-checked="false" hidden></button>
+    </div>
   </header>
 </div>`;
 };
@@ -731,6 +749,7 @@ const pageShell = ({
     <meta property="og:type" content="article" />
     <title>${escapeHtml(title)} — Ixion</title>
     <link rel="icon" type="image/png" href="${prefix}assets/ixion-planet.png" />
+    <script src="${prefix}assets/theme.js"></script>
     <link rel="stylesheet" href="${prefix}style.css" />
     <link rel="stylesheet" href="${prefix}assets/docs.css" />
   </head>
@@ -1038,7 +1057,7 @@ const buildGrammar = () => {
 ${productions
   .map(
     (production) => `<section class="grammar-item" id="prod-${production.name}">
-  <h2>${production.name}<a class="heading-anchor" href="#prod-${production.name}" aria-label="${ui.anchor}">#</a></h2>
+  <h2>${renderPreviousAnchor(`prod-${production.name}`)}${production.name}<a class="heading-anchor" href="#prod-${production.name}" aria-label="${ui.anchor}">#</a></h2>
   <pre class="grammar-code" tabindex="0"><code class="language-ebnf">${highlight(production.lines.join("\n").replace(/\s+$/, ""), "ebnf")}</code></pre>
 </section>`,
   )
@@ -1182,6 +1201,7 @@ const buildHub = (builtDocuments) => {
     <div class="quick-links">
       <a href="ru.html#первая-программа">Первая программа</a>
       <a href="ru.html#значения-и-базовые-типы">Базовые типы</a>
+      <a href="ru.html#привязки-let-и-let-mut">Привязки let и let mut</a>
       <a href="ru.html#структуры-и-обновление-with">Структуры</a>
       <a href="ru.html#enum-несколько-форм-одного-типа">Enum</a>
       <a href="ru.html#case-и-шаблоны">Case и шаблоны</a>

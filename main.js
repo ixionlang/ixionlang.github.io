@@ -5174,11 +5174,11 @@ var $author$project$Main$copyCode = _Platform_outgoingPort('copyCode', $elm$json
 var $author$project$Main$exampleCode = function (example) {
 	switch (example) {
 		case 0:
-			return 'use <std>\n\ntype Expr = enum {\n    Number(value: int),\n    Add(left: Expr, right: Expr),\n}\n\ndef eval(expr: Expr): int {\n    return case expr {\n        Expr::Number(n) => n,\n        Expr::Add(a, b) => eval(a) + eval(b),\n    }\n}\n\ndef main() {\n    const expr = Expr::Add(\n        Expr::Number(20), Expr::Number(22)\n    )\n    std::println(eval(expr))\n}';
+			return 'use <std>\n\ntype Expr = enum {\n    Number(value: int),\n    Add(left: Expr, right: Expr),\n}\n\ndef eval(expr: Expr): int {\n    return case expr {\n        Expr::Number(n) => n,\n        Expr::Add(a, b) => eval(a) + eval(b),\n    }\n}\n\ndef main() {\n    let expr = Expr::Add(\n        Expr::Number(20), Expr::Number(22)\n    )\n    std::println(eval(expr))\n}';
 		case 1:
-			return 'use <std>\n\ntype Point = struct { x: int, y: int }\n\ndef move(point: Point): Point {\n    return point with { x = point.x + 10 }\n}\n\ndef main() {\n    const origin = Point(1, 2)\n    const moved = move(origin)\n\n    // origin.x всё ещё равен 1\n    std::println(moved.x)\n}';
+			return 'use <std>\n\ntype Point = struct { x: int, y: int }\n\ndef move(point: Point): Point {\n    return point with { x = point.x + 10 }\n}\n\ndef main() {\n    let origin = Point(1, 2)\n    let moved = move(origin)\n\n    // origin.x всё ещё равен 1\n    std::println(moved.x)\n}';
 		default:
-			return 'use <std>\n\ndef map[A, B](value: A, f: (A) => B): B {\n    return f(value)\n}\n\ndef main() {\n    const double: (int) => int =\n        lambda (n) { return n * 2 }\n\n    const answer = map(21, double)\n    std::println(answer)\n}';
+			return 'use <std>\n\ndef map[A, B](value: A, f: (A) => B): B {\n    return f(value)\n}\n\ndef main() {\n    let double: (int) => int =\n        lambda (n) { return n * 2 }\n\n    let answer = map(21, double)\n    std::println(answer)\n}';
 	}
 };
 var $author$project$Main$update = F2(
@@ -5324,7 +5324,7 @@ var $author$project$Main$exampleDescription = function (example) {
 		case 0:
 			return 'enum задаёт варианты данных. case разбирает их и возвращает значение. Компилятор проверяет полноту ветвей.';
 		case 1:
-			return 'Поля структуры неизменяемы. with создаёт новое значение с изменёнными полями.';
+			return 'let связывает имя со значением без возможности переприсваивания. with создаёт новую структуру с изменёнными полями.';
 		default:
 			return 'Функция map принимает значение и функцию преобразования. Параметры A и B задают типы входа и результата.';
 	}
@@ -5461,6 +5461,7 @@ var $author$project$Main$exampleTitle = function (example) {
 };
 var $elm$html$Html$footer = _VirtualDom_node('footer');
 var $author$project$Main$grammarUrl = 'spec/grammar.html';
+var $author$project$Main$guideUrl = 'docs/ru.html';
 var $elm$html$Html$h1 = _VirtualDom_node('h1');
 var $elm$html$Html$h2 = _VirtualDom_node('h2');
 var $elm$html$Html$header = _VirtualDom_node('header');
@@ -5470,6 +5471,15 @@ var $elm$html$Html$Attributes$height = function (n) {
 		'height',
 		$elm$core$String$fromInt(n));
 };
+var $elm$json$Json$Encode$bool = _Json_wrap;
+var $elm$html$Html$Attributes$boolProperty = F2(
+	function (key, bool) {
+		return A2(
+			_VirtualDom_property,
+			key,
+			$elm$json$Json$Encode$bool(bool));
+	});
+var $elm$html$Html$Attributes$hidden = $elm$html$Html$Attributes$boolProperty('hidden');
 var $elm$core$String$cons = _String_cons;
 var $elm$core$String$fromChar = function (_char) {
 	return A2($elm$core$String$cons, _char, '');
@@ -5619,11 +5629,11 @@ var $author$project$Main$highlightTokens = function (chars) {
 			$elm$core$List$member,
 			word,
 			_List_fromArray(
-				['use', 'type', 'enum', 'struct', 'def', 'return', 'case', 'const', 'var', 'with', 'lambda', 'if'])) ? 'syntax-keyword' : (($elm$core$Char$isUpper(first) || A2(
+				['case', 'def', 'else', 'enum', 'false', 'for', 'if', 'lambda', 'let', 'mut', 'never', 'new', 'pub', 'return', 'struct', 'true', 'type', 'use', 'while', 'with'])) ? 'syntax-keyword' : (($elm$core$Char$isUpper(first) || A2(
 			$elm$core$List$member,
 			word,
 			_List_fromArray(
-				['int', 'string', 'float']))) ? 'syntax-type' : 'syntax-name');
+				['any', 'bool', 'char', 'double', 'float', 'int', 'string', 'unit', 'void']))) ? 'syntax-type' : 'syntax-name');
 		return A2(
 			$elm$core$List$cons,
 			A2(
@@ -5728,6 +5738,7 @@ var $elm$html$Html$Attributes$tabindex = function (n) {
 		'tabIndex',
 		$elm$core$String$fromInt(n));
 };
+var $elm$html$Html$Attributes$type_ = $elm$html$Html$Attributes$stringProperty('type');
 var $elm$html$Html$Attributes$width = function (n) {
 	return A2(
 		_VirtualDom_attribute,
@@ -5755,7 +5766,7 @@ var $author$project$Main$view = function (model) {
 				$elm$html$Html$header,
 				_List_fromArray(
 					[
-						$elm$html$Html$Attributes$class('site-header wrap')
+						$elm$html$Html$Attributes$class('site-header home-header wrap')
 					]),
 				_List_fromArray(
 					[
@@ -5802,7 +5813,19 @@ var $author$project$Main$view = function (model) {
 									[
 										$elm$html$Html$text('GitHub ↗')
 									]))
-							]))
+							])),
+						A2(
+						$elm$html$Html$button,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$type_('button'),
+								$elm$html$Html$Attributes$class('theme-switch'),
+								A2($elm$html$Html$Attributes$attribute, 'role', 'switch'),
+								A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Тёмная тема'),
+								A2($elm$html$Html$Attributes$attribute, 'aria-checked', 'false'),
+								$elm$html$Html$Attributes$hidden(true)
+							]),
+						_List_Nil)
 					])),
 				A2(
 				$elm$html$Html$main_,
@@ -6246,7 +6269,7 @@ var $author$project$Main$view = function (model) {
 										'01',
 										'Руководство',
 										'Пошаговое введение: от первой программы до обобщённых типов и модулей.',
-										'docs/ru.html',
+										$author$project$Main$guideUrl,
 										_List_fromArray(
 											['RU', '25 разделов'])),
 										A5(
@@ -6303,7 +6326,7 @@ var $author$project$Main$view = function (model) {
 								$elm$html$Html$a,
 								_List_fromArray(
 									[
-										$elm$html$Html$Attributes$href($author$project$Main$docsUrl),
+										$elm$html$Html$Attributes$href($author$project$Main$guideUrl),
 										$elm$html$Html$Attributes$class('button primary')
 									]),
 								_List_fromArray(

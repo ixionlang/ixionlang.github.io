@@ -13,7 +13,7 @@ def eval(expr: Expr): int {
 }
 
 def main() {
-    const expr = Expr::Add(
+    let expr = Expr::Add(
         Expr::Number(20), Expr::Number(22)
     )
     std::println(eval(expr))
