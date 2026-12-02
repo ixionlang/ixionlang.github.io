@@ -11,8 +11,8 @@
     <title>Ixion Language Specification — Ixion</title>
     <link rel="icon" type="image/png" href="../assets/ixion-planet.png" />
     <script src="../assets/theme.js"></script>
-    <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="../assets/docs.css" />
+    <link rel="stylesheet" href="../style.css?v=422a4747523c" />
+    <link rel="stylesheet" href="../assets/docs.css?v=5f99f3c0d7be" />
   </head>
   <body class="docs-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -21,13 +21,12 @@
     <a class="brand" href="../index.html" aria-label="Ixion — Home">
       <img src="../assets/ixion-logo.png" alt="ixion" width="126" height="42" />
     </a>
+    <nav class="docs-nav" aria-label="Main navigation">
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../spec/specification.en.html" class="active" aria-current="page">Specification</a>
+      <a href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
     <div class="docs-header-controls">
-      <nav class="docs-nav" aria-label="Main navigation">
-        <a href="../docs/ru.html">Guide (RU)</a>
-        <a href="../spec/specification.en.html" class="active">Specification</a>
-        <a href="../spec/grammar.html">Grammar</a>
-        <a class="docs-github" href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
       <button class="docs-menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
         <span aria-hidden="true">☰</span> Contents
       </button>
@@ -35,14 +34,10 @@
     </div>
   </header>
 </div>
-    <div class="reading-progress" aria-hidden="true"><span></span></div>
     <div class="docs-layout">
   <button class="docs-overlay" type="button" aria-label="Close menu" tabindex="-1"></button>
   <aside class="docs-sidebar" id="docs-sidebar">
     <button class="docs-menu-close" type="button" aria-label="Close menu"><span aria-hidden="true">×</span></button>
-    <p class="sidebar-eyebrow">SPECIFICATION</p>
-    <a class="sidebar-title" href="specification.en.html">Ixion Language Specification</a>
-    <p class="sidebar-meta">EN · 24 sections</p>
     <label class="docs-search">
       <span class="visually-hidden">Search sections</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
@@ -52,27 +47,11 @@
       <div class="toc-section"><a class="toc-link toc-level-2" href="#1-scope-and-conformance">1. Scope and conformance</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#11-subject">1.1. Subject</a><a class="toc-link toc-level-3" href="#12-normative-terms">1.2. Normative terms</a><a class="toc-link toc-level-3" href="#13-conforming-implementations">1.3. Conforming implementations</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#2-notation-and-execution-model">2. Notation and execution model</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#3-source-text-and-tokens">3. Source text and tokens</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#31-encoding-and-positions">3.1. Encoding and positions</a><a class="toc-link toc-level-3" href="#32-identifiers">3.2. Identifiers</a><a class="toc-link toc-level-3" href="#33-whitespace-and-comments">3.3. Whitespace and comments</a><a class="toc-link toc-level-3" href="#34-keywords-and-delimiters">3.4. Keywords and delimiters</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#4-literals">4. Literals</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#41-numbers">4.1. Numbers</a><a class="toc-link toc-level-3" href="#42-characters-and-strings">4.2. Characters and strings</a><a class="toc-link toc-level-3" href="#43-boolean-and-unit-values">4.3. Boolean and unit values</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#5-modules-and-program-startup">5. Modules and program startup</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#51-identity-and-imports">5.1. Identity and imports</a><a class="toc-link toc-level-3" href="#52-exports">5.2. Exports</a><a class="toc-link toc-level-3" href="#53-initialization">5.3. Initialization</a><a class="toc-link toc-level-3" href="#54-entry-point">5.4. Entry point</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#6-names-and-scopes">6. Names and scopes</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#7-type-system">7. Type system</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#71-types">7.1. Types</a><a class="toc-link toc-level-3" href="#72-identity">7.2. Identity</a><a class="toc-link toc-level-3" href="#73-unions">7.3. Unions</a><a class="toc-link toc-level-3" href="#74-finite-values">7.4. Finite values</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#8-conversions-and-common-types">8. Conversions and common types</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#81-directed-compatibility">8.1. Directed compatibility</a><a class="toc-link toc-level-3" href="#82-invariance">8.2. Invariance</a><a class="toc-link toc-level-3" href="#83-common-result-types">8.3. Common result types</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#9-type-declarations">9. Type declarations</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#91-aliases">9.1. Aliases</a><a class="toc-link toc-level-3" href="#92-structures">9.2. Structures</a><a class="toc-link toc-level-3" href="#93-sums">9.3. Sums</a><a class="toc-link toc-level-3" href="#94-recursion-and-positivity">9.4. Recursion and positivity</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#10-generics-and-type-inference">10. Generics and type inference</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#101-parameters">10.1. Parameters</a><a class="toc-link toc-level-3" href="#102-contextual-inference">10.2. Contextual inference</a><a class="toc-link toc-level-3" href="#103-specializing-function-values">10.3. Specializing function values</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#11-bindings-and-immutability">11. Bindings and immutability</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#12-functions-and-closures">12. Functions and closures</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#121-declarations-and-calls">12.1. Declarations and calls</a><a class="toc-link toc-level-3" href="#122-lambdas">12.2. Lambdas</a><a class="toc-link toc-level-3" href="#123-capture">12.3. Capture</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#13-expressions-and-evaluation-order">13. Expressions and evaluation order</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#131-primary-and-compound-expressions">13.1. Primary and compound expressions</a><a class="toc-link toc-level-3" href="#132-structure-updates">13.2. Structure updates</a><a class="toc-link toc-level-3" href="#133-dynamic-type-information">13.3. Dynamic type information</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#14-operators">14. Operators</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#141-precedence">14.1. Precedence</a><a class="toc-link toc-level-3" href="#142-numeric-operations">14.2. Numeric operations</a><a class="toc-link toc-level-3" href="#143-logic-and-strings">14.3. Logic and strings</a><a class="toc-link toc-level-3" href="#144-comparisons-and-range">14.4. Comparisons and range</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#15-statements-and-returns">15. Statements and returns</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#151-sequences-and-blocks">15.1. Sequences and blocks</a><a class="toc-link toc-level-3" href="#152-if-and-while">15.2. If and while</a><a class="toc-link toc-level-3" href="#153-for">15.3. For</a><a class="toc-link toc-level-3" href="#154-return-and-completion-checking">15.4. Return and completion checking</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#16-lists-and-strings">16. Lists and strings</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#161-literals-and-length">16.1. Literals and length</a><a class="toc-link toc-level-3" href="#162-list-indexing">16.2. List indexing</a><a class="toc-link toc-level-3" href="#163-strings">16.3. Strings</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#17-patterns">17. Patterns</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#171-general-rules">17.1. General rules</a><a class="toc-link toc-level-3" href="#172-constructor-resolution">17.2. Constructor resolution</a><a class="toc-link toc-level-3" href="#173-type-patterns-and-dynamic-types">17.3. Type patterns and dynamic types</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#18-case-matching">18. Case matching</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#181-evaluation">18.1. Evaluation</a><a class="toc-link toc-level-3" href="#182-result-type">18.2. Result type</a><a class="toc-link toc-level-3" href="#183-exhaustiveness">18.3. Exhaustiveness</a><a class="toc-link toc-level-3" href="#184-reachability">18.4. Reachability</a><a class="toc-link toc-level-3" href="#185-termination-of-checking">18.5. Termination of checking</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#19-equality-and-hashing">19. Equality and hashing</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#191-eligibility">19.1. Eligibility</a><a class="toc-link toc-level-3" href="#192-values">19.2. Values</a><a class="toc-link toc-level-3" href="#193-hashing">19.3. Hashing</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#20-predefined-types-and-std">20. Predefined types and std</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#201-option-and-result">20.1. Option and Result</a><a class="toc-link toc-level-3" href="#202-required-module-signatures">20.2. Required module signatures</a><a class="toc-link toc-level-3" href="#203-operation-contracts">20.3. Operation contracts</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#21-foreign-boundary-and-library-profiles">21. Foreign boundary and library profiles</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#211-resource-values">21.1. Resource values</a><a class="toc-link toc-level-3" href="#212-adapters">21.2. Adapters</a><a class="toc-link toc-level-3" href="#213-library-profiles">21.3. Library profiles</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#22-errors-and-diagnostics">22. Errors and diagnostics</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#221-static-errors">22.1. Static errors</a><a class="toc-link toc-level-3" href="#222-faults-and-limits">22.2. Faults and limits</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#23-complete-syntactic-grammar">23. Complete syntactic grammar</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#231-conventions-and-disambiguation">23.1. Conventions and disambiguation</a><a class="toc-link toc-level-3" href="#232-productions">23.2. Productions</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#24-implementation-requirements-and-language-boundaries">24. Implementation requirements and language boundaries</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#241-representation-and-optimization">24.1. Representation and optimization</a><a class="toc-link toc-level-3" href="#242-excluded-constructs">24.2. Excluded constructs</a><a class="toc-link toc-level-3" href="#243-conformance-checking">24.3. Conformance checking</a></div></div>
       <p class="toc-empty">No sections found</p>
     </nav>
-    <div class="sidebar-footer">
-      <a href="https://github.com/ixionlang/ixion/issues" target="_blank" rel="noopener noreferrer">Found a mistake? Open an issue ↗</a>
-    </div>
   </aside>
   <main class="docs-main" id="main">
     <div class="doc-hero">
-      <div class="doc-breadcrumb">
-        <a href="../docs/index.html">Documentation</a>
-        <span aria-hidden="true">/</span>
-        <span>specification</span>
-      </div>
-      <div class="doc-hero-row">
-        <div>
-          <h1>Ixion Language Specification</h1>
-          <p class="doc-subtitle">The normative Ixion Core 1.0 contract: static validity, evaluation, operators and the complete grammar.</p>
-        </div>
-        <div class="doc-lang-switch" aria-label="Language">
-    <a href="specification.ru.html">RU</a><span class="active">EN</span>
-  </div>
-      </div>
-      <div class="doc-meta"><span><strong>Edition:</strong> Ixion Core 1.0, normative draft dated 19 October 2026.</span><span><strong>Russian version:</strong> <a href="specification.ru.html">Русский</a>.</span></div>
+      <h1>Ixion Language Specification</h1>
+      <a class="doc-translation" href="specification.ru.html" lang="ru" hreflang="ru">Русский</a>
     </div>
     <article class="doc-content">
       <h2 id="1-scope-and-conformance">1. Scope and conformance<a class="heading-anchor" href="#1-scope-and-conformance" aria-label="Link to section">#</a></h2>
@@ -545,28 +524,11 @@ std::panic(message: string): never</code></pre>
 <p>An implementation test set must cover lexical boundaries and malformed literals; scopes and exports; numeric/union conversions; invariance; universal generic checking and polymorphic recursion; evaluation order; early returns; snapshot captures; immutability and foreign aliasing; every pattern form, guards, exhaustiveness, unreachability, and uninhabited types; structural equality with NaN/signed zero; module initialization and the native boundary.</p>
     </article>
     <nav class="doc-next" aria-label="Next">
-      <a href="../docs/ru.html">
-        <span class="next-eyebrow">NEXT</span>
-        <span class="next-title">Beginner's guide</span>
-        <span class="next-text">A practical, example-driven introduction to the language (in Russian).</span>
-      </a>
+      <a class="next-title" href="../docs/ru.html">Beginner's guide</a>
       <a class="doc-top-link" href="#main">Back to top ↑</a>
     </nav>
   </main>
-  <aside class="docs-aside"><p class="page-toc-title">On this page</p>
-  <nav class="page-toc" aria-label="On this page">
-    <a href="#1-scope-and-conformance">1. Scope and conformance</a><a href="#2-notation-and-execution-model">2. Notation and execution model</a><a href="#3-source-text-and-tokens">3. Source text and tokens</a><a href="#4-literals">4. Literals</a><a href="#5-modules-and-program-startup">5. Modules and program startup</a><a href="#6-names-and-scopes">6. Names and scopes</a><a href="#7-type-system">7. Type system</a><a href="#8-conversions-and-common-types">8. Conversions and common types</a><a href="#9-type-declarations">9. Type declarations</a><a href="#10-generics-and-type-inference">10. Generics and type inference</a><a href="#11-bindings-and-immutability">11. Bindings and immutability</a><a href="#12-functions-and-closures">12. Functions and closures</a><a href="#13-expressions-and-evaluation-order">13. Expressions and evaluation order</a><a href="#14-operators">14. Operators</a><a href="#15-statements-and-returns">15. Statements and returns</a><a href="#16-lists-and-strings">16. Lists and strings</a><a href="#17-patterns">17. Patterns</a><a href="#18-case-matching">18. Case matching</a><a href="#19-equality-and-hashing">19. Equality and hashing</a><a href="#20-predefined-types-and-std">20. Predefined types and std</a><a href="#21-foreign-boundary-and-library-profiles">21. Foreign boundary and library profiles</a><a href="#22-errors-and-diagnostics">22. Errors and diagnostics</a><a href="#23-complete-syntactic-grammar">23. Complete syntactic grammar</a><a href="#24-implementation-requirements-and-language-boundaries">24. Implementation requirements and language boundaries</a>
-  </nav></aside>
 </div>
-    <footer class="docs-footer">
-  <a class="footer-brand" href="../index.html">ixion</a>
-  <p>Open source · A language for the JVM</p>
-  <nav aria-label="Main navigation">
-    <a href="../docs/ru.html">Guide (RU)</a>
-    <a href="../spec/specification.en.html">Specification</a>
-    <a href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </nav>
-</footer>
-    <script src="../assets/docs.js" defer></script>
+    <script src="../assets/docs.js?v=855e965125ed" defer></script>
   </body>
 </html>

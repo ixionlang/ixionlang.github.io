@@ -11,8 +11,8 @@
     <title>Руководство для начинающих — Ixion</title>
     <link rel="icon" type="image/png" href="../assets/ixion-planet.png" />
     <script src="../assets/theme.js"></script>
-    <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="../assets/docs.css" />
+    <link rel="stylesheet" href="../style.css?v=422a4747523c" />
+    <link rel="stylesheet" href="../assets/docs.css?v=5f99f3c0d7be" />
   </head>
   <body class="docs-page">
     <a class="skip-link" href="#main">К содержимому</a>
@@ -21,13 +21,12 @@
     <a class="brand" href="../index.html" aria-label="Ixion — Главная">
       <img src="../assets/ixion-logo.png" alt="ixion" width="126" height="42" />
     </a>
+    <nav class="docs-nav" aria-label="Основная навигация">
+      <a href="../docs/index.html">Документация</a>
+      <a href="../spec/specification.ru.html">Спецификация</a>
+      <a href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
     <div class="docs-header-controls">
-      <nav class="docs-nav" aria-label="Основная навигация">
-        <a href="../docs/ru.html" class="active">Руководство</a>
-        <a href="../spec/specification.ru.html">Спецификация</a>
-        <a href="../spec/grammar.html">Грамматика</a>
-        <a class="docs-github" href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
       <button class="docs-menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
         <span aria-hidden="true">☰</span> Содержание
       </button>
@@ -35,14 +34,10 @@
     </div>
   </header>
 </div>
-    <div class="reading-progress" aria-hidden="true"><span></span></div>
     <div class="docs-layout">
   <button class="docs-overlay" type="button" aria-label="Закрыть меню" tabindex="-1"></button>
   <aside class="docs-sidebar" id="docs-sidebar">
     <button class="docs-menu-close" type="button" aria-label="Закрыть меню"><span aria-hidden="true">×</span></button>
-    <p class="sidebar-eyebrow">РУКОВОДСТВО</p>
-    <a class="sidebar-title" href="ru.html">Ixion: руководство для начинающих</a>
-    <p class="sidebar-meta">RU · 25 разделов</p>
     <label class="docs-search">
       <span class="visually-hidden">Поиск по разделам</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
@@ -52,27 +47,10 @@
       <div class="toc-section"><a class="toc-link toc-level-2" href="#подготовка-и-запуск">Подготовка и запуск</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#что-понадобится">Что понадобится</a><a class="toc-link toc-level-3" href="#сборка-компилятора">Сборка компилятора</a><a class="toc-link toc-level-3" href="#запуск-файла">Запуск файла</a><a class="toc-link toc-level-3" href="#режимы-компилятора">Режимы компилятора</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#первая-программа">Первая программа</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#как-читать-код">Как читать код</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#значения-и-базовые-типы">Значения и базовые типы</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#привязки-let-и-let-mut">Привязки let и let mut</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#операторы-и-условия">Операторы и условия</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#функции">Функции</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#циклы">Циклы</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#while">While</a><a class="toc-link toc-level-3" href="#for">For</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#неизменяемые-списки">Неизменяемые списки</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#option-значение-может-отсутствовать">Option: значение может отсутствовать</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#безопасное-обновление">Безопасное обновление</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#функциональные-операции-со-списками">Функциональные операции со списками</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#структуры-и-обновление-with">Структуры и обновление with</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#кортежи">Кортежи</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#enum-несколько-форм-одного-типа">Enum: несколько форм одного типа</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#рекурсивные-данные">Рекурсивные данные</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#case-и-шаблоны">Case и шаблоны</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#шаблоны">Шаблоны</a><a class="toc-link toc-level-3" href="#дополнительные-условия-guards">Дополнительные условия: guards</a><a class="toc-link toc-level-3" href="#полнота-и-недостижимые-ветви">Полнота и недостижимые ветви</a><a class="toc-link toc-level-3" href="#блоки-ветвей-и-return">Блоки ветвей и return</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#result-ожидаемые-ошибки">Result: ожидаемые ошибки</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#обобщённые-типы-и-функции">Обобщённые типы и функции</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#лямбды-и-функции-как-значения">Лямбды и функции как значения</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#захват-по-значению">Захват по значению</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#объединения-типов-и-any">Объединения типов и any</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#модули-и-несколько-файлов">Модули и несколько файлов</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#стандартные-модули">Стандартные модули</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#std-вывод-и-работа-с-данными">Std: вывод и работа с данными</a><a class="toc-link toc-level-3" href="#strings-преобразование-текста">Strings: преобразование текста</a><a class="toc-link toc-level-3" href="#http-сетевые-запросы">Http: сетевые запросы</a><a class="toc-link toc-level-3" href="#async-фоновые-действия">Async: фоновые действия</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#учебный-проект-список-задач">Учебный проект: список задач</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#частые-ошибки">Частые ошибки</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#переприсваивание-неизменяемой-привязки">Переприсваивание неизменяемой привязки</a><a class="toc-link toc-level-3" href="#не-удаётся-вывести-тип">«Не удаётся вывести тип»</a><a class="toc-link toc-level-3" href="#case-не-покрывает-все-значения">«Case не покрывает все значения»</a><a class="toc-link toc-level-3" href="#недостижимая-ветвь">«Недостижимая ветвь»</a><a class="toc-link toc-level-3" href="#ожидался-int-получен-optionint">«Ожидался int, получен Option[int]»</a><a class="toc-link toc-level-3" href="#функция-не-всегда-возвращает-значение">«Функция не всегда возвращает значение»</a><a class="toc-link toc-level-3" href="#готовый-int-не-подходит-вместо-float">«Готовый int[] не подходит вместо float[]»</a><a class="toc-link toc-level-3" href="#ошибки-запуска">Ошибки запуска</a></div></div><div class="toc-section"><a class="toc-link toc-level-2" href="#ограничения-текущей-версии">Ограничения текущей версии</a></div><div class="toc-section"><a class="toc-link toc-level-2" href="#упражнения-и-памятка">Упражнения и памятка</a><div class="toc-sub"><a class="toc-link toc-level-3" href="#попробуйте-самостоятельно">Попробуйте самостоятельно</a><a class="toc-link toc-level-3" href="#короткая-памятка">Короткая памятка</a></div></div>
       <p class="toc-empty">Разделы не найдены</p>
     </nav>
-    <div class="sidebar-footer">
-      <a href="https://github.com/ixionlang/ixion/issues" target="_blank" rel="noopener noreferrer">Нашли ошибку? Откройте issue ↗</a>
-    </div>
   </aside>
   <main class="docs-main" id="main">
     <div class="doc-hero">
-      <div class="doc-breadcrumb">
-        <a href="../docs/index.html">Документация</a>
-        <span aria-hidden="true">/</span>
-        <span>руководство</span>
-      </div>
-      <div class="doc-hero-row">
-        <div>
-          <h1>Ixion: руководство для начинающих</h1>
-          <p class="doc-subtitle">Пошаговое введение в язык Ixion: от первой программы до обобщённых типов, модулей и стандартной библиотеки.</p>
-        </div>
-        <div class="doc-lang-switch" aria-label="Language">
-    <span class="active">RU</span>
-  </div>
-      </div>
-      <div class="doc-meta"><span><strong>Язык:</strong> RU</span><span><strong>Разделов:</strong> 25</span></div>
+      <h1>Ixion: руководство для начинающих</h1>
     </div>
     <article class="doc-content">
       <p class="doc-lead">Ixion — язык программирования со статической типизацией, который работает на JVM. Он позволяет описывать данные через структуры, списки, кортежи и варианты <code>enum</code>, а затем разбирать их с помощью <code>case</code>.</p>
@@ -1163,28 +1141,11 @@ let another = Option[string]::None</code></pre>
 <div class="table-wrap"><table><thead><tr><th class="align-left">Задача</th><th class="align-left">Форма</th></tr></thead><tbody><tr><td class="align-left">Сохранить значение</td><td class="align-left"><code>let name = value</code></td></tr><tr><td class="align-left">Переприсваивать локальное имя</td><td class="align-left"><code>let mut count = 0</code></td></tr><tr><td class="align-left">Объявить функцию</td><td class="align-left"><code>def f(value: int): int { return value }</code></td></tr><tr><td class="align-left">Объявить структуру</td><td class="align-left"><code>type Point = struct { x: int, y: int }</code></td></tr><tr><td class="align-left">Обновить структуру</td><td class="align-left"><code>point with { x = 10 }</code></td></tr><tr><td class="align-left">Объявить варианты</td><td class="align-left"><code>type State = enum { Idle, Busy(value: int), }</code></td></tr><tr><td class="align-left">Представить отсутствие</td><td class="align-left"><code>Option[T]</code></td></tr><tr><td class="align-left">Представить ожидаемую ошибку</td><td class="align-left"><code>Result[T, E]</code></td></tr><tr><td class="align-left">Прочитать элемент списка</td><td class="align-left"><code>values[index]</code>, затем <code>case</code></td></tr><tr><td class="align-left">Вернуть функцию как значение</td><td class="align-left"><code>lambda (x: int): int { return x + 1 }</code></td></tr><tr><td class="align-left">Подключить модуль</td><td class="align-left"><code>use &lt;domain/pricing&gt;</code></td></tr><tr><td class="align-left">Экспортировать объявление</td><td class="align-left"><code>pub def ...</code>, <code>pub type ...</code></td></tr></tbody></table></div>
     </article>
     <nav class="doc-next" aria-label="Дальше">
-      <a href="../spec/specification.ru.html">
-        <span class="next-eyebrow">ДАЛЬШЕ</span>
-        <span class="next-title">Спецификация языка</span>
-        <span class="next-text">Нормативный контракт Core 1.0: система типов, вычисление и полная грамматика.</span>
-      </a>
+      <a class="next-title" href="../spec/specification.ru.html">Спецификация языка</a>
       <a class="doc-top-link" href="#main">Наверх ↑</a>
     </nav>
   </main>
-  <aside class="docs-aside"><p class="page-toc-title">На этой странице</p>
-  <nav class="page-toc" aria-label="На этой странице">
-    <a href="#подготовка-и-запуск">Подготовка и запуск</a><a href="#первая-программа">Первая программа</a><a href="#как-читать-код">Как читать код</a><a href="#значения-и-базовые-типы">Значения и базовые типы</a><a href="#привязки-let-и-let-mut">Привязки let и let mut</a><a href="#операторы-и-условия">Операторы и условия</a><a href="#функции">Функции</a><a href="#циклы">Циклы</a><a href="#неизменяемые-списки">Неизменяемые списки</a><a href="#option-значение-может-отсутствовать">Option: значение может отсутствовать</a><a href="#функциональные-операции-со-списками">Функциональные операции со списками</a><a href="#структуры-и-обновление-with">Структуры и обновление with</a><a href="#кортежи">Кортежи</a><a href="#enum-несколько-форм-одного-типа">Enum: несколько форм одного типа</a><a href="#case-и-шаблоны">Case и шаблоны</a><a href="#result-ожидаемые-ошибки">Result: ожидаемые ошибки</a><a href="#обобщённые-типы-и-функции">Обобщённые типы и функции</a><a href="#лямбды-и-функции-как-значения">Лямбды и функции как значения</a><a href="#объединения-типов-и-any">Объединения типов и any</a><a href="#модули-и-несколько-файлов">Модули и несколько файлов</a><a href="#стандартные-модули">Стандартные модули</a><a href="#учебный-проект-список-задач">Учебный проект: список задач</a><a href="#частые-ошибки">Частые ошибки</a><a href="#ограничения-текущей-версии">Ограничения текущей версии</a><a href="#упражнения-и-памятка">Упражнения и памятка</a>
-  </nav></aside>
 </div>
-    <footer class="docs-footer">
-  <a class="footer-brand" href="../index.html">ixion</a>
-  <p>Открытый исходный код · Язык для JVM</p>
-  <nav aria-label="Основная навигация">
-    <a href="../docs/ru.html">Руководство</a>
-    <a href="../spec/specification.ru.html">Спецификация</a>
-    <a href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </nav>
-</footer>
-    <script src="../assets/docs.js" defer></script>
+    <script src="../assets/docs.js?v=855e965125ed" defer></script>
   </body>
 </html>

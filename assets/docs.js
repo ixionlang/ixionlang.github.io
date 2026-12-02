@@ -137,18 +137,6 @@
     });
   });
 
-  /* Reading progress ------------------------------------------------------ */
-
-  const progress = document.querySelector(".reading-progress span");
-
-  const updateProgress = () => {
-    if (!progress) return;
-    const root = document.documentElement;
-    const max = root.scrollHeight - root.clientHeight;
-    const value = max > 0 ? (root.scrollTop / max) * 100 : 0;
-    progress.style.width = `${Math.min(100, Math.max(0, value))}%`;
-  };
-
   /* Active section -------------------------------------------------------- */
 
   const headings = [
@@ -157,8 +145,7 @@
     ),
   ];
   const sidebarLinks = [...document.querySelectorAll(".docs-toc a")];
-  const pageLinks = [...document.querySelectorAll(".page-toc a")];
-  const pageHeadings = headings.filter((heading) => heading.tagName === "H2");
+  const header = document.querySelector(".docs-header-bar");
 
   const markActive = (links, id) => {
     for (const link of links) {
@@ -168,22 +155,15 @@
 
   const updateActive = () => {
     if (!headings.length) return;
-    const offset = 128;
+    const offset = (header?.offsetHeight ?? 0) + 24;
     let current = headings[0];
-    let currentSection = pageHeadings[0];
 
     for (const heading of headings) {
       if (heading.getBoundingClientRect().top <= offset) current = heading;
       else break;
     }
 
-    for (const heading of pageHeadings) {
-      if (heading.getBoundingClientRect().top <= offset) currentSection = heading;
-      else break;
-    }
-
     markActive(sidebarLinks, current.id);
-    if (currentSection) markActive(pageLinks, currentSection.id);
   };
 
   let frame = 0;
@@ -191,13 +171,11 @@
     if (frame) return;
     frame = window.requestAnimationFrame(() => {
       frame = 0;
-      updateProgress();
       updateActive();
     });
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
-  updateProgress();
   updateActive();
 })();

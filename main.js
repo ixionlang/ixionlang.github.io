@@ -600,11 +600,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.K.B === region.P.B)
+	if (region.I.z === region.N.z)
 	{
-		return 'on line ' + region.K.B;
+		return 'on line ' + region.I.z;
 	}
-	return 'on lines ' + region.K.B + ' through ' + region.P.B;
+	return 'on lines ' + region.I.z + ' through ' + region.N.z;
 }
 
 
@@ -1861,9 +1861,9 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.av,
-		impl.aD,
+		impl.at,
 		impl.aB,
+		impl.az,
 		function() { return function() {} }
 	);
 });
@@ -2727,9 +2727,9 @@ var _VirtualDom_mapEventTuple = F2(function(func, tuple)
 var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
-		p: func(record.p),
-		L: record.L,
-		I: record.I
+		o: func(record.o),
+		J: record.J,
+		G: record.G
 	}
 });
 
@@ -2997,11 +2997,11 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 		// 3 = Custom
 
 		var value = result.a;
-		var message = !tag ? value : tag < 3 ? value.a : value.p;
-		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.L;
+		var message = !tag ? value : tag < 3 ? value.a : value.o;
+		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.J;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
-			(tag == 2 ? value.b : tag == 3 && value.I) && event.preventDefault(),
+			(tag == 2 ? value.b : tag == 3 && value.G) && event.preventDefault(),
 			eventNode
 		);
 		var tagger;
@@ -3951,11 +3951,11 @@ var _Browser_element = _Debugger_element || F4(function(impl, flagDecoder, debug
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.av,
-		impl.aD,
+		impl.at,
 		impl.aB,
+		impl.az,
 		function(sendToApp, initialModel) {
-			var view = impl.aE;
+			var view = impl.aC;
 			/**/
 			var domNode = args['node'];
 			//*/
@@ -3987,12 +3987,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.av,
-		impl.aD,
+		impl.at,
 		impl.aB,
+		impl.az,
 		function(sendToApp, initialModel) {
-			var divertHrefToApp = impl.J && impl.J(sendToApp)
-			var view = impl.aE;
+			var divertHrefToApp = impl.H && impl.H(sendToApp)
+			var view = impl.aC;
 			var title = _VirtualDom_doc.title;
 			var bodyNode = _VirtualDom_doc.body;
 			var currNode = _VirtualDom_virtualize(bodyNode);
@@ -4000,12 +4000,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 			{
 				_VirtualDom_divertHrefToApp = divertHrefToApp;
 				var doc = view(model);
-				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.ao);
+				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.am);
 				var patches = _VirtualDom_diff(currNode, nextNode);
 				bodyNode = _VirtualDom_applyPatches(bodyNode, currNode, patches, sendToApp);
 				currNode = nextNode;
 				_VirtualDom_divertHrefToApp = 0;
-				(title !== doc.aC) && (_VirtualDom_doc.title = title = doc.aC);
+				(title !== doc.aA) && (_VirtualDom_doc.title = title = doc.aA);
 			});
 		}
 	);
@@ -4061,12 +4061,12 @@ function _Browser_makeAnimator(model, draw)
 
 function _Browser_application(impl)
 {
-	var onUrlChange = impl.ax;
-	var onUrlRequest = impl.ay;
+	var onUrlChange = impl.av;
+	var onUrlRequest = impl.aw;
 	var key = function() { key.a(onUrlChange(_Browser_getUrl())); };
 
 	return _Browser_document({
-		J: function(sendToApp)
+		H: function(sendToApp)
 		{
 			key.a = sendToApp;
 			_Browser_window.addEventListener('popstate', key);
@@ -4082,9 +4082,9 @@ function _Browser_application(impl)
 					var next = $elm$url$Url$fromString(href).a;
 					sendToApp(onUrlRequest(
 						(next
-							&& curr.ab === next.ab
-							&& curr.T === next.T
-							&& curr.Z.a === next.Z.a
+							&& curr._ === next._
+							&& curr.R === next.R
+							&& curr.X.a === next.X.a
 						)
 							? $elm$browser$Browser$Internal(next)
 							: $elm$browser$Browser$External(href)
@@ -4092,13 +4092,13 @@ function _Browser_application(impl)
 				}
 			});
 		},
-		av: function(flags)
+		at: function(flags)
 		{
-			return A3(impl.av, flags, _Browser_getUrl(), key);
+			return A3(impl.at, flags, _Browser_getUrl(), key);
 		},
-		aE: impl.aE,
-		aD: impl.aD,
-		aB: impl.aB
+		aC: impl.aC,
+		aB: impl.aB,
+		az: impl.az
 	});
 }
 
@@ -4164,17 +4164,17 @@ var _Browser_decodeEvent = F2(function(decoder, event)
 function _Browser_visibilityInfo()
 {
 	return (typeof _VirtualDom_doc.hidden !== 'undefined')
-		? { at: 'hidden', ap: 'visibilitychange' }
+		? { ar: 'hidden', an: 'visibilitychange' }
 		:
 	(typeof _VirtualDom_doc.mozHidden !== 'undefined')
-		? { at: 'mozHidden', ap: 'mozvisibilitychange' }
+		? { ar: 'mozHidden', an: 'mozvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.msHidden !== 'undefined')
-		? { at: 'msHidden', ap: 'msvisibilitychange' }
+		? { ar: 'msHidden', an: 'msvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.webkitHidden !== 'undefined')
-		? { at: 'webkitHidden', ap: 'webkitvisibilitychange' }
-		: { at: 'hidden', ap: 'visibilitychange' };
+		? { ar: 'webkitHidden', an: 'webkitvisibilitychange' }
+		: { ar: 'hidden', an: 'visibilitychange' };
 }
 
 
@@ -4255,12 +4255,12 @@ var _Browser_call = F2(function(functionName, id)
 function _Browser_getViewport()
 {
 	return {
-		af: _Browser_getScene(),
-		ai: {
-			ak: _Browser_window.pageXOffset,
-			al: _Browser_window.pageYOffset,
-			aj: _Browser_doc.documentElement.clientWidth,
-			S: _Browser_doc.documentElement.clientHeight
+		ad: _Browser_getScene(),
+		ag: {
+			ai: _Browser_window.pageXOffset,
+			aj: _Browser_window.pageYOffset,
+			ah: _Browser_doc.documentElement.clientWidth,
+			Q: _Browser_doc.documentElement.clientHeight
 		}
 	};
 }
@@ -4270,8 +4270,8 @@ function _Browser_getScene()
 	var body = _Browser_doc.body;
 	var elem = _Browser_doc.documentElement;
 	return {
-		aj: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
-		S: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
+		ah: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
+		Q: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
 	};
 }
 
@@ -4294,15 +4294,15 @@ function _Browser_getViewportOf(id)
 	return _Browser_withNode(id, function(node)
 	{
 		return {
-			af: {
-				aj: node.scrollWidth,
-				S: node.scrollHeight
+			ad: {
+				ah: node.scrollWidth,
+				Q: node.scrollHeight
 			},
-			ai: {
-				ak: node.scrollLeft,
-				al: node.scrollTop,
-				aj: node.clientWidth,
-				S: node.clientHeight
+			ag: {
+				ai: node.scrollLeft,
+				aj: node.scrollTop,
+				ah: node.clientWidth,
+				Q: node.clientHeight
 			}
 		};
 	});
@@ -4332,18 +4332,18 @@ function _Browser_getElement(id)
 		var x = _Browser_window.pageXOffset;
 		var y = _Browser_window.pageYOffset;
 		return {
-			af: _Browser_getScene(),
-			ai: {
-				ak: x,
-				al: y,
-				aj: _Browser_doc.documentElement.clientWidth,
-				S: _Browser_doc.documentElement.clientHeight
+			ad: _Browser_getScene(),
+			ag: {
+				ai: x,
+				aj: y,
+				ah: _Browser_doc.documentElement.clientWidth,
+				Q: _Browser_doc.documentElement.clientHeight
 			},
-			ar: {
-				ak: x + rect.left,
-				al: y + rect.top,
-				aj: rect.width,
-				S: rect.height
+			ap: {
+				ai: x + rect.left,
+				aj: y + rect.top,
+				ah: rect.width,
+				Q: rect.height
 			}
 		};
 	});
@@ -4458,11 +4458,15 @@ var $elm$core$Set$toList = function (_v0) {
 	return $elm$core$Dict$keys(dict);
 };
 var $elm$core$Basics$GT = 2;
-var $author$project$Main$Copied = function (a) {
-	return {$: 2, a: a};
+var $elm$core$Basics$never = function (_v0) {
+	never:
+	while (true) {
+		var nvr = _v0;
+		var $temp$_v0 = nvr;
+		_v0 = $temp$_v0;
+		continue never;
+	}
 };
-var $author$project$Main$Matching = 0;
-var $elm$core$Maybe$Nothing = {$: 1};
 var $elm$core$Result$Err = function (a) {
 	return {$: 1, a: a};
 };
@@ -4489,6 +4493,7 @@ var $elm$core$Basics$add = _Basics_add;
 var $elm$core$Maybe$Just = function (a) {
 	return {$: 0, a: a};
 };
+var $elm$core$Maybe$Nothing = {$: 1};
 var $elm$core$String$all = _String_all;
 var $elm$core$Basics$and = _Basics_and;
 var $elm$core$Basics$append = _Utils_append;
@@ -4857,8 +4862,6 @@ var $elm$core$Result$isOk = function (result) {
 		return false;
 	}
 };
-var $elm$json$Json$Decode$bool = _Json_decodeBool;
-var $author$project$Main$copyResult = _Platform_incomingPort('copyResult', $elm$json$Json$Decode$bool);
 var $elm$json$Json$Decode$map = _Json_map1;
 var $elm$json$Json$Decode$map2 = _Json_map2;
 var $elm$json$Json$Decode$succeed = _Json_succeed;
@@ -4888,7 +4891,7 @@ var $elm$url$Url$Http = 0;
 var $elm$url$Url$Https = 1;
 var $elm$url$Url$Url = F6(
 	function (protocol, host, port_, path, query, fragment) {
-		return {R: fragment, T: host, X: path, Z: port_, ab: protocol, ac: query};
+		return {P: fragment, R: host, V: path, X: port_, _: protocol, aa: query};
 	});
 var $elm$core$String$contains = _String_contains;
 var $elm$core$String$length = _String_length;
@@ -5012,15 +5015,6 @@ var $elm$url$Url$fromString = function (str) {
 		$elm$url$Url$chompAfterProtocol,
 		1,
 		A2($elm$core$String$dropLeft, 8, str)) : $elm$core$Maybe$Nothing);
-};
-var $elm$core$Basics$never = function (_v0) {
-	never:
-	while (true) {
-		var nvr = _v0;
-		var $temp$_v0 = nvr;
-		_v0 = $temp$_v0;
-		continue never;
-	}
 };
 var $elm$core$Task$Perform = $elm$core$Basics$identity;
 var $elm$core$Task$succeed = _Scheduler_succeed;
@@ -5166,51 +5160,30 @@ var $elm$core$Task$perform = F2(
 		return $elm$core$Task$command(
 			A2($elm$core$Task$map, toMessage, task));
 	});
-var $elm$browser$Browser$element = _Browser_element;
 var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
-var $elm$json$Json$Encode$string = _Json_wrap;
-var $author$project$Main$copyCode = _Platform_outgoingPort('copyCode', $elm$json$Json$Encode$string);
-var $author$project$Main$exampleCode = function (example) {
-	switch (example) {
-		case 0:
-			return 'use <std>\n\ntype Expr = enum {\n    Number(value: int),\n    Add(left: Expr, right: Expr),\n}\n\ndef eval(expr: Expr): int {\n    return case expr {\n        Expr::Number(n) => n,\n        Expr::Add(a, b) => eval(a) + eval(b),\n    }\n}\n\ndef main() {\n    let expr = Expr::Add(\n        Expr::Number(20), Expr::Number(22)\n    )\n    std::println(eval(expr))\n}';
-		case 1:
-			return 'use <std>\n\ntype Point = struct { x: int, y: int }\n\ndef move(point: Point): Point {\n    return point with { x = point.x + 10 }\n}\n\ndef main() {\n    let origin = Point(1, 2)\n    let moved = move(origin)\n\n    // origin.x всё ещё равен 1\n    std::println(moved.x)\n}';
-		default:
-			return 'use <std>\n\ndef map[A, B](value: A, f: (A) => B): B {\n    return f(value)\n}\n\ndef main() {\n    let double: (int) => int =\n        lambda (n) { return n * 2 }\n\n    let answer = map(21, double)\n    std::println(answer)\n}';
-	}
+var $elm$core$Platform$Sub$batch = _Platform_batch;
+var $elm$core$Platform$Sub$none = $elm$core$Platform$Sub$batch(_List_Nil);
+var $elm$browser$Browser$sandbox = function (impl) {
+	return _Browser_element(
+		{
+			at: function (_v0) {
+				return _Utils_Tuple2(impl.at, $elm$core$Platform$Cmd$none);
+			},
+			az: function (_v1) {
+				return $elm$core$Platform$Sub$none;
+			},
+			aB: F2(
+				function (msg, model) {
+					return _Utils_Tuple2(
+						A2(impl.aB, msg, model),
+						$elm$core$Platform$Cmd$none);
+				}),
+			aC: impl.aC
+		});
 };
-var $author$project$Main$update = F2(
-	function (msg, model) {
-		switch (msg.$) {
-			case 0:
-				var example = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						model,
-						{A: $elm$core$Maybe$Nothing, j: example}),
-					$elm$core$Platform$Cmd$none);
-			case 1:
-				return _Utils_Tuple2(
-					model,
-					$author$project$Main$copyCode(
-						$author$project$Main$exampleCode(model.j)));
-			default:
-				var ok = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						model,
-						{
-							A: $elm$core$Maybe$Just(ok)
-						}),
-					$elm$core$Platform$Cmd$none);
-		}
-	});
-var $author$project$Main$Copy = {$: 1};
-var $author$project$Main$Functions = 2;
-var $author$project$Main$Records = 1;
 var $elm$html$Html$a = _VirtualDom_node('a');
+var $elm$json$Json$Encode$string = _Json_wrap;
 var $elm$html$Html$Attributes$stringProperty = F2(
 	function (key, string) {
 		return A2(
@@ -5227,243 +5200,11 @@ var $elm$virtual_dom$VirtualDom$attribute = F2(
 			_VirtualDom_noJavaScriptOrHtmlUri(value));
 	});
 var $elm$html$Html$Attributes$attribute = $elm$virtual_dom$VirtualDom$attribute;
-var $elm$html$Html$br = _VirtualDom_node('br');
 var $elm$html$Html$button = _VirtualDom_node('button');
 var $elm$html$Html$Attributes$class = $elm$html$Html$Attributes$stringProperty('className');
-var $elm$html$Html$code = _VirtualDom_node('code');
 var $elm$html$Html$div = _VirtualDom_node('div');
-var $elm$html$Html$h3 = _VirtualDom_node('h3');
-var $elm$html$Html$Attributes$href = function (url) {
-	return A2(
-		$elm$html$Html$Attributes$stringProperty,
-		'href',
-		_VirtualDom_noJavaScriptUri(url));
-};
-var $elm$html$Html$p = _VirtualDom_node('p');
-var $elm$html$Html$span = _VirtualDom_node('span');
-var $elm$virtual_dom$VirtualDom$text = _VirtualDom_text;
-var $elm$html$Html$text = $elm$virtual_dom$VirtualDom$text;
-var $author$project$Main$docsCard = F5(
-	function (number, title, description, url, tags) {
-		return A2(
-			$elm$html$Html$a,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$href(url),
-					$elm$html$Html$Attributes$class('docs-card')
-				]),
-			_List_fromArray(
-				[
-					A2(
-					$elm$html$Html$span,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$class('docs-card-number')
-						]),
-					_List_fromArray(
-						[
-							$elm$html$Html$text(number)
-						])),
-					A2(
-					$elm$html$Html$h3,
-					_List_Nil,
-					_List_fromArray(
-						[
-							$elm$html$Html$text(title)
-						])),
-					A2(
-					$elm$html$Html$p,
-					_List_Nil,
-					_List_fromArray(
-						[
-							$elm$html$Html$text(description)
-						])),
-					A2(
-					$elm$html$Html$span,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$class('docs-card-foot')
-						]),
-					_List_fromArray(
-						[
-							A2(
-							$elm$html$Html$span,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('docs-card-tags')
-								]),
-							A2(
-								$elm$core$List$map,
-								function (tag) {
-									return A2(
-										$elm$html$Html$span,
-										_List_Nil,
-										_List_fromArray(
-											[
-												$elm$html$Html$text(tag)
-											]));
-								},
-								tags)),
-							A2(
-							$elm$html$Html$span,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('docs-card-arrow'),
-									A2($elm$html$Html$Attributes$attribute, 'aria-hidden', 'true')
-								]),
-							_List_fromArray(
-								[
-									$elm$html$Html$text('↗')
-								]))
-						]))
-				]));
-	});
 var $author$project$Main$docsUrl = 'docs/index.html';
-var $author$project$Main$exampleDescription = function (example) {
-	switch (example) {
-		case 0:
-			return 'enum задаёт варианты данных. case разбирает их и возвращает значение. Компилятор проверяет полноту ветвей.';
-		case 1:
-			return 'let связывает имя со значением без возможности переприсваивания. with создаёт новую структуру с изменёнными полями.';
-		default:
-			return 'Функция map принимает значение и функцию преобразования. Параметры A и B задают типы входа и результата.';
-	}
-};
-var $author$project$Main$exampleFile = function (example) {
-	switch (example) {
-		case 0:
-			return 'expression.ix';
-		case 1:
-			return 'point.ix';
-		default:
-			return 'map.ix';
-	}
-};
-var $author$project$Main$exampleOutput = function (example) {
-	switch (example) {
-		case 0:
-			return '42';
-		case 1:
-			return '11';
-		default:
-			return '42';
-	}
-};
-var $author$project$Main$Select = function (a) {
-	return {$: 0, a: a};
-};
-var $elm$core$List$filter = F2(
-	function (isGood, list) {
-		return A3(
-			$elm$core$List$foldr,
-			F2(
-				function (x, xs) {
-					return isGood(x) ? A2($elm$core$List$cons, x, xs) : xs;
-				}),
-			_List_Nil,
-			list);
-	});
-var $elm$core$Tuple$second = function (_v0) {
-	var y = _v0.b;
-	return y;
-};
-var $elm$html$Html$Attributes$classList = function (classes) {
-	return $elm$html$Html$Attributes$class(
-		A2(
-			$elm$core$String$join,
-			' ',
-			A2(
-				$elm$core$List$map,
-				$elm$core$Tuple$first,
-				A2($elm$core$List$filter, $elm$core$Tuple$second, classes))));
-};
-var $elm$html$Html$Attributes$id = $elm$html$Html$Attributes$stringProperty('id');
-var $elm$virtual_dom$VirtualDom$Normal = function (a) {
-	return {$: 0, a: a};
-};
-var $elm$virtual_dom$VirtualDom$on = _VirtualDom_on;
-var $elm$html$Html$Events$on = F2(
-	function (event, decoder) {
-		return A2(
-			$elm$virtual_dom$VirtualDom$on,
-			event,
-			$elm$virtual_dom$VirtualDom$Normal(decoder));
-	});
-var $elm$html$Html$Events$onClick = function (msg) {
-	return A2(
-		$elm$html$Html$Events$on,
-		'click',
-		$elm$json$Json$Decode$succeed(msg));
-};
-var $author$project$Main$tabId = function (example) {
-	return 'tab-' + $author$project$Main$exampleFile(example);
-};
-var $author$project$Main$exampleTab = F2(
-	function (selected, _v0) {
-		var example = _v0.a;
-		var number = _v0.b;
-		var title = _v0.c;
-		return A2(
-			$elm$html$Html$button,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$classList(
-					_List_fromArray(
-						[
-							_Utils_Tuple2('example-tab', true),
-							_Utils_Tuple2(
-							'active',
-							_Utils_eq(selected, example))
-						])),
-					$elm$html$Html$Attributes$id(
-					$author$project$Main$tabId(example)),
-					$elm$html$Html$Events$onClick(
-					$author$project$Main$Select(example)),
-					A2($elm$html$Html$Attributes$attribute, 'role', 'tab'),
-					A2(
-					$elm$html$Html$Attributes$attribute,
-					'aria-selected',
-					_Utils_eq(selected, example) ? 'true' : 'false'),
-					A2($elm$html$Html$Attributes$attribute, 'aria-controls', 'example-panel')
-				]),
-			_List_fromArray(
-				[
-					A2(
-					$elm$html$Html$span,
-					_List_Nil,
-					_List_fromArray(
-						[
-							$elm$html$Html$text(number)
-						])),
-					$elm$html$Html$text(title),
-					A2(
-					$elm$html$Html$span,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$class('tab-arrow'),
-							A2($elm$html$Html$Attributes$attribute, 'aria-hidden', 'true')
-						]),
-					_List_fromArray(
-						[
-							$elm$html$Html$text('↗')
-						]))
-				]));
-	});
-var $author$project$Main$exampleTitle = function (example) {
-	switch (example) {
-		case 0:
-			return 'Алгебраические типы данных';
-		case 1:
-			return 'Обновление структур';
-		default:
-			return 'Обобщённые функции';
-	}
-};
-var $elm$html$Html$footer = _VirtualDom_node('footer');
-var $author$project$Main$grammarUrl = 'spec/grammar.html';
-var $author$project$Main$guideUrl = 'docs/ru.html';
 var $elm$html$Html$h1 = _VirtualDom_node('h1');
-var $elm$html$Html$h2 = _VirtualDom_node('h2');
 var $elm$html$Html$header = _VirtualDom_node('header');
 var $elm$html$Html$Attributes$height = function (n) {
 	return A2(
@@ -5480,251 +5221,18 @@ var $elm$html$Html$Attributes$boolProperty = F2(
 			$elm$json$Json$Encode$bool(bool));
 	});
 var $elm$html$Html$Attributes$hidden = $elm$html$Html$Attributes$boolProperty('hidden');
-var $elm$core$String$cons = _String_cons;
-var $elm$core$String$fromChar = function (_char) {
-	return A2($elm$core$String$cons, _char, '');
-};
-var $elm$core$String$fromList = _String_fromList;
-var $elm$core$List$any = F2(
-	function (isOkay, list) {
-		any:
-		while (true) {
-			if (!list.b) {
-				return false;
-			} else {
-				var x = list.a;
-				var xs = list.b;
-				if (isOkay(x)) {
-					return true;
-				} else {
-					var $temp$isOkay = isOkay,
-						$temp$list = xs;
-					isOkay = $temp$isOkay;
-					list = $temp$list;
-					continue any;
-				}
-			}
-		}
-	});
-var $elm$core$List$member = F2(
-	function (x, xs) {
-		return A2(
-			$elm$core$List$any,
-			function (a) {
-				return _Utils_eq(a, x);
-			},
-			xs);
-	});
-var $author$project$Main$takeString = function (chars) {
-	if (!chars.b) {
-		return _Utils_Tuple2(_List_Nil, _List_Nil);
-	} else {
-		if ('\"' === chars.a) {
-			var rest = chars.b;
-			return _Utils_Tuple2(
-				_List_fromArray(
-					['\"']),
-				rest);
-		} else {
-			var first = chars.a;
-			var rest = chars.b;
-			var _v1 = $author$project$Main$takeString(rest);
-			var content = _v1.a;
-			var remaining = _v1.b;
-			return _Utils_Tuple2(
-				A2($elm$core$List$cons, first, content),
-				remaining);
-		}
-	}
-};
-var $author$project$Main$takeWhile = F2(
-	function (predicate, chars) {
-		if (chars.b) {
-			var first = chars.a;
-			var rest = chars.b;
-			if (predicate(first)) {
-				var _v1 = A2($author$project$Main$takeWhile, predicate, rest);
-				var matched = _v1.a;
-				var remaining = _v1.b;
-				return _Utils_Tuple2(
-					A2($elm$core$List$cons, first, matched),
-					remaining);
-			} else {
-				return _Utils_Tuple2(_List_Nil, chars);
-			}
-		} else {
-			return _Utils_Tuple2(_List_Nil, _List_Nil);
-		}
-	});
-var $author$project$Main$highlightTokens = function (chars) {
-	_v0$3:
-	while (true) {
-		if (!chars.b) {
-			return _List_Nil;
-		} else {
-			switch (chars.a) {
-				case '/':
-					if (chars.b.b && ('/' === chars.b.a)) {
-						var _v1 = chars.b;
-						var rest = _v1.b;
-						return _List_fromArray(
-							[
-								A2(
-								$elm$html$Html$span,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('syntax-comment')
-									]),
-								_List_fromArray(
-									[
-										$elm$html$Html$text(
-										$elm$core$String$fromList(
-											A2(
-												$elm$core$List$cons,
-												'/',
-												A2($elm$core$List$cons, '/', rest))))
-									]))
-							]);
-					} else {
-						break _v0$3;
-					}
-				case '\"':
-					var rest = chars.b;
-					var _v2 = $author$project$Main$takeString(rest);
-					var content = _v2.a;
-					var remaining = _v2.b;
-					return A2(
-						$elm$core$List$cons,
-						A2(
-							$elm$html$Html$span,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('syntax-string')
-								]),
-							_List_fromArray(
-								[
-									$elm$html$Html$text(
-									'\"' + $elm$core$String$fromList(content))
-								])),
-						$author$project$Main$highlightTokens(remaining));
-				default:
-					break _v0$3;
-			}
-		}
-	}
-	var first = chars.a;
-	var rest = chars.b;
-	if ($elm$core$Char$isAlpha(first) || (first === '_')) {
-		var _v3 = A2(
-			$author$project$Main$takeWhile,
-			function (c) {
-				return $elm$core$Char$isAlphaNum(c) || (c === '_');
-			},
-			rest);
-		var wordChars = _v3.a;
-		var remaining = _v3.b;
-		var word = $elm$core$String$fromList(
-			A2($elm$core$List$cons, first, wordChars));
-		var kind = A2(
-			$elm$core$List$member,
-			word,
-			_List_fromArray(
-				['case', 'def', 'else', 'enum', 'false', 'for', 'if', 'lambda', 'let', 'mut', 'never', 'new', 'pub', 'return', 'struct', 'true', 'type', 'use', 'while', 'with'])) ? 'syntax-keyword' : (($elm$core$Char$isUpper(first) || A2(
-			$elm$core$List$member,
-			word,
-			_List_fromArray(
-				['any', 'bool', 'char', 'double', 'float', 'int', 'string', 'unit', 'void']))) ? 'syntax-type' : 'syntax-name');
-		return A2(
-			$elm$core$List$cons,
-			A2(
-				$elm$html$Html$span,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class(kind)
-					]),
-				_List_fromArray(
-					[
-						$elm$html$Html$text(word)
-					])),
-			$author$project$Main$highlightTokens(remaining));
-	} else {
-		return A2(
-			$elm$core$List$cons,
-			$elm$html$Html$text(
-				$elm$core$String$fromChar(first)),
-			$author$project$Main$highlightTokens(rest));
-	}
-};
-var $elm$core$String$lines = _String_lines;
-var $elm$core$String$foldr = _String_foldr;
-var $elm$core$String$toList = function (string) {
-	return A3($elm$core$String$foldr, $elm$core$List$cons, _List_Nil, string);
-};
-var $author$project$Main$highlight = function (source) {
+var $elm$html$Html$Attributes$href = function (url) {
 	return A2(
-		$elm$core$List$indexedMap,
-		F2(
-			function (index, line) {
-				return A2(
-					$elm$html$Html$span,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$class('code-line')
-						]),
-					_List_fromArray(
-						[
-							A2(
-							$elm$html$Html$span,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('line-number'),
-									A2($elm$html$Html$Attributes$attribute, 'aria-hidden', 'true')
-								]),
-							_List_fromArray(
-								[
-									$elm$html$Html$text(
-									$elm$core$String$fromInt(index + 1))
-								])),
-							A2(
-							$elm$html$Html$span,
-							_List_Nil,
-							$author$project$Main$highlightTokens(
-								$elm$core$String$toList(line)))
-						]));
-			}),
-		$elm$core$String$lines(source));
+		$elm$html$Html$Attributes$stringProperty,
+		'href',
+		_VirtualDom_noJavaScriptUri(url));
 };
+var $elm$html$Html$Attributes$id = $elm$html$Html$Attributes$stringProperty('id');
 var $elm$html$Html$img = _VirtualDom_node('img');
-var $author$project$Main$label = function (value) {
-	return A2(
-		$elm$html$Html$p,
-		_List_fromArray(
-			[
-				$elm$html$Html$Attributes$class('eyebrow')
-			]),
-		_List_fromArray(
-			[
-				$elm$html$Html$text(value)
-			]));
-};
-var $author$project$Main$link = F2(
-	function (url, caption) {
-		return A2(
-			$elm$html$Html$a,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$href(url)
-				]),
-			_List_fromArray(
-				[
-					$elm$html$Html$text(caption)
-				]));
-	});
 var $elm$html$Html$main_ = _VirtualDom_node('main');
 var $elm$html$Html$nav = _VirtualDom_node('nav');
-var $elm$html$Html$pre = _VirtualDom_node('pre');
+var $elm$html$Html$p = _VirtualDom_node('p');
 var $author$project$Main$repo = 'https://github.com/ixionlang/ixion';
-var $elm$html$Html$section = _VirtualDom_node('section');
 var $author$project$Main$specUrl = 'spec/specification.ru.html';
 var $elm$html$Html$Attributes$src = function (url) {
 	return A2(
@@ -5732,12 +5240,8 @@ var $elm$html$Html$Attributes$src = function (url) {
 		'src',
 		_VirtualDom_noJavaScriptOrHtmlUri(url));
 };
-var $elm$html$Html$Attributes$tabindex = function (n) {
-	return A2(
-		_VirtualDom_attribute,
-		'tabIndex',
-		$elm$core$String$fromInt(n));
-};
+var $elm$virtual_dom$VirtualDom$text = _VirtualDom_text;
+var $elm$html$Html$text = $elm$virtual_dom$VirtualDom$text;
 var $elm$html$Html$Attributes$type_ = $elm$html$Html$Attributes$stringProperty('type');
 var $elm$html$Html$Attributes$width = function (n) {
 	return A2(
@@ -5745,652 +5249,160 @@ var $elm$html$Html$Attributes$width = function (n) {
 		'width',
 		$elm$core$String$fromInt(n));
 };
-var $author$project$Main$view = function (model) {
-	return A2(
-		$elm$html$Html$div,
-		_List_Nil,
-		_List_fromArray(
-			[
-				A2(
-				$elm$html$Html$a,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$href('#main'),
-						$elm$html$Html$Attributes$class('skip-link')
-					]),
-				_List_fromArray(
-					[
-						$elm$html$Html$text('К содержимому')
-					])),
-				A2(
-				$elm$html$Html$header,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('site-header home-header wrap')
-					]),
-				_List_fromArray(
-					[
-						A2(
-						$elm$html$Html$a,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$href('#'),
-								$elm$html$Html$Attributes$class('brand'),
-								A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Ixion — главная')
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$html$Html$img,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$src('assets/ixion-logo.png'),
-										$elm$html$Html$Attributes$alt('ixion'),
-										$elm$html$Html$Attributes$width(126),
-										$elm$html$Html$Attributes$height(42)
-									]),
-								_List_Nil)
-							])),
-						A2(
-						$elm$html$Html$nav,
-						_List_fromArray(
-							[
-								A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Основная навигация')
-							]),
-						_List_fromArray(
-							[
-								A2($author$project$Main$link, '#examples', 'Примеры'),
-								A2($author$project$Main$link, $author$project$Main$docsUrl, 'Документация'),
-								A2($author$project$Main$link, $author$project$Main$specUrl, 'Спецификация'),
-								A2(
-								$elm$html$Html$a,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$href($author$project$Main$repo),
-										$elm$html$Html$Attributes$class('github-link')
-									]),
-								_List_fromArray(
-									[
-										$elm$html$Html$text('GitHub ↗')
-									]))
-							])),
-						A2(
-						$elm$html$Html$button,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$type_('button'),
-								$elm$html$Html$Attributes$class('theme-switch'),
-								A2($elm$html$Html$Attributes$attribute, 'role', 'switch'),
-								A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Тёмная тема'),
-								A2($elm$html$Html$Attributes$attribute, 'aria-checked', 'false'),
-								$elm$html$Html$Attributes$hidden(true)
-							]),
-						_List_Nil)
-					])),
-				A2(
-				$elm$html$Html$main_,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$id('main')
-					]),
-				_List_fromArray(
-					[
-						A2(
-						$elm$html$Html$section,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$class('hero wrap')
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$html$Html$div,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('hero-copy')
-									]),
-								_List_fromArray(
-									[
-										$author$project$Main$label('ЯЗЫК ПРОГРАММИРОВАНИЯ ДЛЯ JVM'),
-										A2(
-										$elm$html$Html$h1,
-										_List_Nil,
-										_List_fromArray(
-											[
-												$elm$html$Html$text('Ixion —'),
-												A2($elm$html$Html$br, _List_Nil, _List_Nil),
-												A2(
-												$elm$html$Html$span,
-												_List_Nil,
-												_List_fromArray(
-													[
-														$elm$html$Html$text('язык для JVM.')
-													]))
-											])),
-										A2(
-										$elm$html$Html$p,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$class('hero-description')
-											]),
-										_List_fromArray(
-											[
-												$elm$html$Html$text('Статическая типизация, алгебраические типы данных и неизменяемые структуры. Компилируется в байткод JVM и Java-код.')
-											])),
-										A2(
-										$elm$html$Html$div,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$class('hero-actions')
-											]),
-										_List_fromArray(
-											[
-												A2(
-												$elm$html$Html$a,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$href($author$project$Main$docsUrl),
-														$elm$html$Html$Attributes$class('button primary')
-													]),
-												_List_fromArray(
-													[
-														$elm$html$Html$text('Документация'),
-														A2(
-														$elm$html$Html$span,
-														_List_Nil,
-														_List_fromArray(
-															[
-																$elm$html$Html$text('↗')
-															]))
-													])),
-												A2(
-												$elm$html$Html$a,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$href('#examples'),
-														$elm$html$Html$Attributes$class('text-link')
-													]),
-												_List_fromArray(
-													[
-														$elm$html$Html$text('Посмотреть код ↓')
-													]))
-											])),
-										A2(
-										$elm$html$Html$p,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$class('hero-note')
-											]),
-										_List_fromArray(
-											[
-												A2(
-												$elm$html$Html$span,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$class('status-dot')
-													]),
-												_List_Nil),
-												$elm$html$Html$text('Открытый исходный код · В активной разработке')
-											]))
-									])),
-								A2(
-								$elm$html$Html$div,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('hero-art'),
-										A2($elm$html$Html$Attributes$attribute, 'aria-hidden', 'true')
-									]),
-								_List_fromArray(
-									[
-										A2(
-										$elm$html$Html$div,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$class('orbit orbit-one')
-											]),
-										_List_Nil),
-										A2(
-										$elm$html$Html$div,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$class('orbit orbit-two')
-											]),
-										_List_Nil),
-										A2(
-										$elm$html$Html$img,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$src('assets/ixion-planet.png'),
-												$elm$html$Html$Attributes$alt(''),
-												$elm$html$Html$Attributes$width(490),
-												$elm$html$Html$Attributes$height(490)
-											]),
-										_List_Nil)
-									]))
-							])),
-						A2(
-						$elm$html$Html$div,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$class('facts wrap')
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$html$Html$span,
-								_List_Nil,
-								_List_fromArray(
-									[
-										$elm$html$Html$text('Статическая типизация')
-									])),
-								A2(
-								$elm$html$Html$span,
-								_List_Nil,
-								_List_fromArray(
-									[
-										$elm$html$Html$text('Алгебраические типы')
-									])),
-								A2(
-								$elm$html$Html$span,
-								_List_Nil,
-								_List_fromArray(
-									[
-										$elm$html$Html$text('Неизменяемые данные')
-									])),
-								A2(
-								$elm$html$Html$span,
-								_List_Nil,
-								_List_fromArray(
-									[
-										$elm$html$Html$text('Байткод JVM')
-									]))
-							])),
-						A2(
-						$elm$html$Html$section,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$id('examples'),
-								$elm$html$Html$Attributes$class('examples-section wrap')
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$html$Html$div,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('section-heading')
-									]),
-								_List_fromArray(
-									[
-										A2(
-										$elm$html$Html$div,
-										_List_Nil,
-										_List_fromArray(
-											[
-												$author$project$Main$label('ПРИМЕРЫ'),
-												A2(
-												$elm$html$Html$h2,
-												_List_Nil,
-												_List_fromArray(
-													[
-														$elm$html$Html$text('Синтаксис Ixion')
-													]))
-											])),
-										A2(
-										$elm$html$Html$p,
-										_List_Nil,
-										_List_fromArray(
-											[
-												$elm$html$Html$text('Типы, структуры и функции.')
-											]))
-									])),
-								A2(
-								$elm$html$Html$div,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('example-layout')
-									]),
-								_List_fromArray(
-									[
-										A2(
-										$elm$html$Html$div,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$class('example-sidebar')
-											]),
-										_List_fromArray(
-											[
-												A2(
-												$elm$html$Html$div,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$class('tabs'),
-														A2($elm$html$Html$Attributes$attribute, 'role', 'tablist'),
-														A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Примеры синтаксиса')
-													]),
-												A2(
-													$elm$core$List$map,
-													$author$project$Main$exampleTab(model.j),
-													_List_fromArray(
-														[
-															_Utils_Tuple3(0, '01', 'Типы и сопоставление'),
-															_Utils_Tuple3(1, '02', 'Неизменяемые данные'),
-															_Utils_Tuple3(2, '03', 'Функции и обобщения')
-														]))),
-												A2(
-												$elm$html$Html$div,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$class('example-explanation')
-													]),
-												_List_fromArray(
-													[
-														A2(
-														$elm$html$Html$h3,
-														_List_Nil,
-														_List_fromArray(
-															[
-																$elm$html$Html$text(
-																$author$project$Main$exampleTitle(model.j))
-															])),
-														A2(
-														$elm$html$Html$p,
-														_List_Nil,
-														_List_fromArray(
-															[
-																$elm$html$Html$text(
-																$author$project$Main$exampleDescription(model.j))
-															]))
-													]))
-											])),
-										A2(
-										$elm$html$Html$div,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$class('code-window'),
-												$elm$html$Html$Attributes$id('example-panel'),
-												A2($elm$html$Html$Attributes$attribute, 'role', 'tabpanel'),
-												A2(
-												$elm$html$Html$Attributes$attribute,
-												'aria-labelledby',
-												$author$project$Main$tabId(model.j))
-											]),
-										_List_fromArray(
-											[
-												A2(
-												$elm$html$Html$div,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$class('code-toolbar')
-													]),
-												_List_fromArray(
-													[
-														A2(
-														$elm$html$Html$span,
-														_List_Nil,
-														_List_fromArray(
-															[
-																A2(
-																$elm$html$Html$span,
-																_List_fromArray(
-																	[
-																		$elm$html$Html$Attributes$class('file-dot')
-																	]),
-																_List_Nil),
-																$elm$html$Html$text(
-																$author$project$Main$exampleFile(model.j))
-															])),
-														A2(
-														$elm$html$Html$button,
-														_List_fromArray(
-															[
-																$elm$html$Html$Attributes$class('copy-button'),
-																$elm$html$Html$Events$onClick($author$project$Main$Copy),
-																A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Скопировать пример кода')
-															]),
-														_List_fromArray(
-															[
-																$elm$html$Html$text('Копировать ⧉')
-															]))
-													])),
-												A2(
-												$elm$html$Html$pre,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$tabindex(0)
-													]),
-												_List_fromArray(
-													[
-														A2(
-														$elm$html$Html$code,
-														_List_Nil,
-														$author$project$Main$highlight(
-															$author$project$Main$exampleCode(model.j)))
-													])),
-												A2(
-												$elm$html$Html$div,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$class('code-result')
-													]),
-												_List_fromArray(
-													[
-														A2(
-														$elm$html$Html$span,
-														_List_Nil,
-														_List_fromArray(
-															[
-																$elm$html$Html$text('РЕЗУЛЬТАТ')
-															])),
-														A2(
-														$elm$html$Html$code,
-														_List_Nil,
-														_List_fromArray(
-															[
-																$elm$html$Html$text(
-																$author$project$Main$exampleOutput(model.j))
-															]))
-													])),
-												A2(
-												$elm$html$Html$p,
-												_List_fromArray(
-													[
-														$elm$html$Html$Attributes$class('copy-status'),
-														A2($elm$html$Html$Attributes$attribute, 'role', 'status')
-													]),
-												_List_fromArray(
-													[
-														$elm$html$Html$text(
-														function () {
-															var _v0 = model.A;
-															if (_v0.$ === 1) {
-																return '';
-															} else {
-																if (_v0.a) {
-																	return 'Код скопирован';
-																} else {
-																	return 'Не удалось скопировать. Выделите код вручную.';
-																}
-															}
-														}())
-													]))
-											]))
-									]))
-							])),
-						A2(
-						$elm$html$Html$section,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$id('docs'),
-								$elm$html$Html$Attributes$class('docs-section wrap')
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$html$Html$div,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('section-heading')
-									]),
-								_List_fromArray(
-									[
-										A2(
-										$elm$html$Html$div,
-										_List_Nil,
-										_List_fromArray(
-											[
-												$author$project$Main$label('ДОКУМЕНТАЦИЯ'),
-												A2(
-												$elm$html$Html$h2,
-												_List_Nil,
-												_List_fromArray(
-													[
-														$elm$html$Html$text('Изучайте Ixion')
-													]))
-											])),
-										A2(
-										$elm$html$Html$p,
-										_List_Nil,
-										_List_fromArray(
-											[
-												$elm$html$Html$text('Руководство для начинающих, нормативная спецификация и грамматика языка.')
-											]))
-									])),
-								A2(
-								$elm$html$Html$div,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('docs-cards')
-									]),
-								_List_fromArray(
-									[
-										A5(
-										$author$project$Main$docsCard,
-										'01',
-										'Руководство',
-										'Пошаговое введение: от первой программы до обобщённых типов и модулей.',
-										$author$project$Main$guideUrl,
-										_List_fromArray(
-											['RU', '25 разделов'])),
-										A5(
-										$author$project$Main$docsCard,
-										'02',
-										'Спецификация',
-										'Нормативный контракт Core 1.0: система типов, вычисление, грамматика.',
-										$author$project$Main$specUrl,
-										_List_fromArray(
-											['RU', 'EN'])),
-										A5(
-										$author$project$Main$docsCard,
-										'03',
-										'Грамматика',
-										'Полная синтаксическая грамматика языка в нотации EBNF.',
-										$author$project$Main$grammarUrl,
-										_List_fromArray(
-											['EBNF']))
-									]))
-							])),
-						A2(
-						$elm$html$Html$section,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$class('closing wrap')
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$html$Html$img,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$src('assets/ixion-planet.png'),
-										$elm$html$Html$Attributes$alt(''),
-										$elm$html$Html$Attributes$width(72),
-										$elm$html$Html$Attributes$height(72)
-									]),
-								_List_Nil),
-								A2(
-								$elm$html$Html$h2,
-								_List_Nil,
-								_List_fromArray(
-									[
-										$elm$html$Html$text('Начните писать на Ixion')
-									])),
-								A2(
-								$elm$html$Html$p,
-								_List_Nil,
-								_List_fromArray(
-									[
-										$elm$html$Html$text('Откройте руководство, соберите компилятор и запустите первую программу.')
-									])),
-								A2(
-								$elm$html$Html$a,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$href($author$project$Main$guideUrl),
-										$elm$html$Html$Attributes$class('button primary')
-									]),
-								_List_fromArray(
-									[
-										$elm$html$Html$text('Открыть руководство'),
-										A2(
-										$elm$html$Html$span,
-										_List_Nil,
-										_List_fromArray(
-											[
-												$elm$html$Html$text('↗')
-											]))
-									]))
-							])),
-						A2(
-						$elm$html$Html$footer,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$class('site-footer wrap')
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$html$Html$span,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('footer-brand')
-									]),
-								_List_fromArray(
-									[
-										$elm$html$Html$text('ixion')
-									])),
-								A2(
-								$elm$html$Html$p,
-								_List_Nil,
-								_List_fromArray(
-									[
-										$elm$html$Html$text('© 2026 Ixion. Открытый исходный код.')
-									])),
-								A2(
-								$elm$html$Html$div,
-								_List_Nil,
-								_List_fromArray(
-									[
-										A2($author$project$Main$link, $author$project$Main$docsUrl, 'Документация'),
-										A2($author$project$Main$link, $author$project$Main$specUrl, 'Спецификация'),
-										A2($author$project$Main$link, $author$project$Main$repo, 'GitHub ↗')
-									]))
-							]))
-					]))
-			]));
-};
-var $author$project$Main$main = $elm$browser$Browser$element(
+var $author$project$Main$view = A2(
+	$elm$html$Html$div,
+	_List_Nil,
+	_List_fromArray(
+		[
+			A2(
+			$elm$html$Html$a,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$href('#main'),
+					$elm$html$Html$Attributes$class('skip-link')
+				]),
+			_List_fromArray(
+				[
+					$elm$html$Html$text('К содержимому')
+				])),
+			A2(
+			$elm$html$Html$header,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class('home-masthead')
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$elm$html$Html$div,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class('site-header home-header wrap')
+						]),
+					_List_fromArray(
+						[
+							A2(
+							$elm$html$Html$a,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$href('#'),
+									$elm$html$Html$Attributes$class('brand'),
+									A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Ixion — главная')
+								]),
+							_List_fromArray(
+								[
+									A2(
+									$elm$html$Html$img,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$src('assets/ixion-logo.png'),
+											$elm$html$Html$Attributes$alt('ixion'),
+											$elm$html$Html$Attributes$width(126),
+											$elm$html$Html$Attributes$height(42)
+										]),
+									_List_Nil)
+								])),
+							A2(
+							$elm$html$Html$nav,
+							_List_fromArray(
+								[
+									A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Основная навигация')
+								]),
+							_List_fromArray(
+								[
+									A2(
+									$elm$html$Html$a,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$href($author$project$Main$docsUrl)
+										]),
+									_List_fromArray(
+										[
+											$elm$html$Html$text('Документация')
+										])),
+									A2(
+									$elm$html$Html$a,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$href($author$project$Main$specUrl)
+										]),
+									_List_fromArray(
+										[
+											$elm$html$Html$text('Спецификация')
+										])),
+									A2(
+									$elm$html$Html$a,
+									_List_fromArray(
+										[
+											$elm$html$Html$Attributes$href($author$project$Main$repo),
+											$elm$html$Html$Attributes$class('github-link')
+										]),
+									_List_fromArray(
+										[
+											$elm$html$Html$text('GitHub ↗')
+										]))
+								])),
+							A2(
+							$elm$html$Html$button,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$type_('button'),
+									$elm$html$Html$Attributes$class('theme-switch'),
+									A2($elm$html$Html$Attributes$attribute, 'role', 'switch'),
+									A2($elm$html$Html$Attributes$attribute, 'aria-label', 'Тёмная тема'),
+									A2($elm$html$Html$Attributes$attribute, 'aria-checked', 'false'),
+									$elm$html$Html$Attributes$hidden(true)
+								]),
+							_List_Nil)
+						]))
+				])),
+			A2(
+			$elm$html$Html$main_,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$id('main'),
+					$elm$html$Html$Attributes$class('hero')
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$elm$html$Html$div,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class('wrap')
+						]),
+					_List_fromArray(
+						[
+							A2(
+							$elm$html$Html$h1,
+							_List_Nil,
+							_List_fromArray(
+								[
+									$elm$html$Html$text('Ixion')
+								])),
+							A2(
+							$elm$html$Html$p,
+							_List_fromArray(
+								[
+									$elm$html$Html$Attributes$class('hero-description')
+								]),
+							_List_fromArray(
+								[
+									$elm$html$Html$text('Статически типизированный язык для JVM с алгебраическими типами, сопоставлением с образцом и неизменяемыми данными.')
+								]))
+						]))
+				]))
+		]));
+var $author$project$Main$main = $elm$browser$Browser$sandbox(
 	{
-		av: function (_v0) {
-			return _Utils_Tuple2(
-				{A: $elm$core$Maybe$Nothing, j: 0},
-				$elm$core$Platform$Cmd$none);
-		},
-		aB: function (_v1) {
-			return $author$project$Main$copyResult($author$project$Main$Copied);
-		},
-		aD: $author$project$Main$update,
-		aE: $author$project$Main$view
+		at: 0,
+		aB: F2(
+			function (msg, _v0) {
+				return $elm$core$Basics$never(msg);
+			}),
+		aC: function (_v1) {
+			return $author$project$Main$view;
+		}
 	});
 _Platform_export({'Main':{'init':$author$project$Main$main(
 	$elm$json$Json$Decode$succeed(0))(0)}});}(this));

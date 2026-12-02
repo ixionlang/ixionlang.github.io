@@ -11,8 +11,8 @@
     <title>Грамматика Ixion — Ixion</title>
     <link rel="icon" type="image/png" href="../assets/ixion-planet.png" />
     <script src="../assets/theme.js"></script>
-    <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="../assets/docs.css" />
+    <link rel="stylesheet" href="../style.css?v=422a4747523c" />
+    <link rel="stylesheet" href="../assets/docs.css?v=5f99f3c0d7be" />
   </head>
   <body class="docs-page grammar-page">
     <a class="skip-link" href="#main">К содержимому</a>
@@ -21,13 +21,12 @@
     <a class="brand" href="../index.html" aria-label="Ixion — Главная">
       <img src="../assets/ixion-logo.png" alt="ixion" width="126" height="42" />
     </a>
+    <nav class="docs-nav" aria-label="Основная навигация">
+      <a href="../docs/index.html">Документация</a>
+      <a href="../spec/specification.ru.html">Спецификация</a>
+      <a href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
     <div class="docs-header-controls">
-      <nav class="docs-nav" aria-label="Основная навигация">
-        <a href="../docs/ru.html">Руководство</a>
-        <a href="../spec/specification.ru.html">Спецификация</a>
-        <a href="../spec/grammar.html" class="active">Грамматика</a>
-        <a class="docs-github" href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
       <button class="docs-menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
         <span aria-hidden="true">☰</span> Содержание
       </button>
@@ -35,14 +34,10 @@
     </div>
   </header>
 </div>
-    <div class="reading-progress" aria-hidden="true"><span></span></div>
-    <div class="docs-layout docs-layout-narrow">
+    <div class="docs-layout">
   <button class="docs-overlay" type="button" aria-label="Закрыть меню" tabindex="-1"></button>
   <aside class="docs-sidebar" id="docs-sidebar">
     <button class="docs-menu-close" type="button" aria-label="Закрыть меню"><span aria-hidden="true">×</span></button>
-    <p class="sidebar-eyebrow">СПРАВОЧНИК</p>
-    <a class="sidebar-title" href="grammar.html">Грамматика Ixion</a>
-    <p class="sidebar-meta">EBNF · 74 правила</p>
     <label class="docs-search">
       <span class="visually-hidden">Поиск по разделам</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
@@ -58,19 +53,7 @@
   </aside>
   <main class="docs-main" id="main">
     <div class="doc-hero">
-      <div class="doc-breadcrumb">
-        <a href="../docs/index.html">Документация</a>
-        <span aria-hidden="true">/</span>
-        <span>грамматика</span>
-      </div>
-      <div class="doc-hero-row">
-        <div>
-          <h1>Грамматика Ixion</h1>
-          <p class="doc-subtitle">Полная синтаксическая грамматика языка в нотации EBNF.</p>
-        </div>
-        <div class="doc-lang-switch"><span class="active">EBNF</span></div>
-      </div>
-      <div class="doc-meta"><span><strong>Правил:</strong> 74</span><span><a href="grammar.ebnf">Скачать .ebnf</a></span></div>
+      <h1>Грамматика Ixion</h1>
     </div>
     <article class="doc-content grammar-content">
       <p class="doc-lead">Полная синтаксическая грамматика Ixion в нотации EBNF. Правила сгруппированы по объявлениям и выражениям; каждое правило можно открыть по прямой ссылке.</p>
@@ -384,23 +367,14 @@
     </article>
     <nav class="doc-next" aria-label="Дальше">
       <a href="../spec/specification.ru.html">
-        <span class="next-eyebrow">ДАЛЬШЕ</span>
+
         <span class="next-title">Спецификация языка</span>
-        <span class="next-text">Нормативное описание типов, вычисления и синтаксиса.</span>
+
       </a>
       <a class="doc-top-link" href="#main">Наверх ↑</a>
     </nav>
   </main>
 </div>
-    <footer class="docs-footer">
-  <a class="footer-brand" href="../index.html">ixion</a>
-  <p>Открытый исходный код · Язык для JVM</p>
-  <nav aria-label="Основная навигация">
-    <a href="../docs/ru.html">Руководство</a>
-    <a href="../spec/specification.ru.html">Спецификация</a>
-    <a href="https://github.com/ixionlang/ixion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </nav>
-</footer>
-    <script src="../assets/docs.js" defer></script>
+    <script src="../assets/docs.js?v=855e965125ed" defer></script>
   </body>
 </html>

@@ -5,6 +5,7 @@
  * Markdown subset used by the Ixion documentation (headings, paragraphs, lists,
  * tables, fenced code, links and inline formatting).
  */
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -62,14 +63,6 @@ const relFrom = (fromRel, toRel) => {
   const fromDir = path.posix.dirname(fromRel);
   const rel = path.posix.relative(fromDir, toRel);
   return rel || path.posix.basename(toRel);
-};
-
-const pluralRu = (count, one, few, many) => {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 === 1 && mod100 !== 11) return one;
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
-  return many;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -313,7 +306,6 @@ const parseMarkdown = (source, context) => {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const blocks = [];
   const headings = [];
-  const metadata = [];
   const slug = createSlugger();
   let title = null;
   let index = 0;
@@ -443,9 +435,7 @@ const parseMarkdown = (source, context) => {
     }
 
     const isMetadata = paragraphLines.every((item) => /^\*\*[^*]+:\*\*/.test(item));
-    if (isMetadata) {
-      metadata.push(...paragraphLines);
-    } else {
+    if (!isMetadata) {
       blocks.push({ type: "paragraph", text: paragraphLines.join(" ") });
     }
   }
@@ -462,7 +452,7 @@ const parseMarkdown = (source, context) => {
     }
   }
 
-  return { title, blocks, headings, metadata };
+  return { title, blocks, headings };
 };
 
 /* -------------------------------------------------------------------------- */
@@ -632,17 +622,12 @@ const UI = {
     searchLabel: "Поиск по разделам",
     noResults: "Разделы не найдены",
     toc: "Содержание документа",
-    onPage: "На этой странице",
     copy: "Копировать",
     copied: "Скопировано",
     failed: "Не удалось",
     anchor: "Ссылка на раздел",
     next: "Дальше",
     backToTop: "Наверх ↑",
-    overview: "Обзор документации",
-    footerNote: "Открытый исходный код · Язык для JVM",
-    issue: "Нашли ошибку? Откройте issue",
-    breadcrumbDocs: "Документация",
     source: "Исходный документ",
   },
   en: {
@@ -661,30 +646,34 @@ const UI = {
     searchLabel: "Search sections",
     noResults: "No sections found",
     toc: "Document contents",
-    onPage: "On this page",
     copy: "Copy",
     copied: "Copied",
     failed: "Copy failed",
     anchor: "Link to section",
     next: "Next",
     backToTop: "Back to top ↑",
-    overview: "Documentation overview",
-    footerNote: "Open source · A language for the JVM",
-    issue: "Found a mistake? Open an issue",
-    breadcrumbDocs: "Documentation",
     source: "Source document",
   },
 };
 
+const versionedAsset = (file) => {
+  const hash = createHash("sha256").update(read(file)).digest("hex").slice(0, 12);
+  return `${file}?v=${hash}`;
+};
+
+const sharedStyles = versionedAsset("style.css");
+const docsStyles = versionedAsset("assets/docs.css");
+const docsScript = versionedAsset("assets/docs.js");
+
 const headerNav = (lang, active, prefix, hasSidebar) => {
   const ui = UI[lang];
-  const guideHref = `${prefix}docs/ru.html`;
+  const docsHref = `${prefix}docs/index.html`;
   const specHref =
     lang === "en"
       ? `${prefix}spec/specification.en.html`
       : `${prefix}spec/specification.ru.html`;
-  const grammarHref = `${prefix}spec/grammar.html`;
-  const activeClass = (key) => (active === key ? ' class="active"' : "");
+  const activeClass = (key) =>
+    active === key ? ' class="active" aria-current="page"' : "";
   const menuToggle = hasSidebar
     ? `
       <button class="docs-menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
@@ -697,34 +686,16 @@ const headerNav = (lang, active, prefix, hasSidebar) => {
     <a class="brand" href="${prefix}index.html" aria-label="Ixion — ${ui.home}">
       <img src="${prefix}assets/ixion-logo.png" alt="ixion" width="126" height="42" />
     </a>
-    <div class="docs-header-controls">
-      <nav class="docs-nav" aria-label="${ui.navLabel}">
-        <a href="${guideHref}"${activeClass("guide")}>${ui.guide}</a>
-        <a href="${specHref}"${activeClass("spec")}>${ui.spec}</a>
-        <a href="${grammarHref}"${activeClass("grammar")}>${ui.grammar}</a>
-        <a class="docs-github" href="${REPO}" target="_blank" rel="noopener noreferrer">${ui.github}</a>
-      </nav>${menuToggle}
+    <nav class="docs-nav" aria-label="${ui.navLabel}">
+      <a href="${docsHref}"${activeClass("docs")}>${ui.docs}</a>
+      <a href="${specHref}"${activeClass("spec")}>${ui.spec}</a>
+      <a href="${REPO}" target="_blank" rel="noopener noreferrer">${ui.github}</a>
+    </nav>
+    <div class="docs-header-controls">${menuToggle}
       <button class="theme-switch" type="button" role="switch" aria-label="${ui.darkTheme}" aria-checked="false" hidden></button>
     </div>
   </header>
 </div>`;
-};
-
-const footer = (lang, prefix) => {
-  const ui = UI[lang];
-  const specHref =
-    lang === "en"
-      ? `${prefix}spec/specification.en.html`
-      : `${prefix}spec/specification.ru.html`;
-  return `<footer class="docs-footer">
-  <a class="footer-brand" href="${prefix}index.html">ixion</a>
-  <p>${ui.footerNote}</p>
-  <nav aria-label="${ui.navLabel}">
-    <a href="${prefix}docs/ru.html">${ui.guide}</a>
-    <a href="${specHref}">${ui.spec}</a>
-    <a href="${REPO}" target="_blank" rel="noopener noreferrer">${ui.github}</a>
-  </nav>
-</footer>`;
 };
 
 const pageShell = ({
@@ -736,7 +707,6 @@ const pageShell = ({
   body,
   bodyClass = "docs-page",
   hasSidebar = true,
-  progress = true,
 }) => `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -750,16 +720,14 @@ const pageShell = ({
     <title>${escapeHtml(title)} — Ixion</title>
     <link rel="icon" type="image/png" href="${prefix}assets/ixion-planet.png" />
     <script src="${prefix}assets/theme.js"></script>
-    <link rel="stylesheet" href="${prefix}style.css" />
-    <link rel="stylesheet" href="${prefix}assets/docs.css" />
+    <link rel="stylesheet" href="${prefix}${sharedStyles}" />
+    <link rel="stylesheet" href="${prefix}${docsStyles}" />
   </head>
   <body class="${bodyClass}">
     <a class="skip-link" href="#main">${UI[lang].skip}</a>
     ${headerNav(lang, active, prefix, hasSidebar)}
-    ${progress ? '<div class="reading-progress" aria-hidden="true"><span></span></div>' : ""}
     ${body}
-    ${footer(lang, prefix)}
-    <script src="${prefix}assets/docs.js" defer></script>
+    <script src="${prefix}${docsScript}" defer></script>
   </body>
 </html>
 `;
@@ -793,32 +761,6 @@ const renderSidebarToc = (headings, context) => {
     .join("");
 };
 
-const renderPageToc = (headings, context) => {
-  if (headings.length < 3) return "";
-  return `<p class="page-toc-title">${UI[context.lang].onPage}</p>
-  <nav class="page-toc" aria-label="${UI[context.lang].onPage}">
-    ${headings
-      .map(
-        (heading) =>
-          `<a href="#${heading.id}">${renderInline(heading.text, context)}</a>`,
-      )
-      .join("")}
-  </nav>`;
-};
-
-const languageSwitch = (languages) => {
-  if (!languages?.length) return "";
-  return `<div class="doc-lang-switch" aria-label="Language">
-    ${languages
-      .map((language) =>
-        language.active
-          ? `<span class="active">${language.label}</span>`
-          : `<a href="${language.href}">${language.label}</a>`,
-      )
-      .join("")}
-  </div>`;
-};
-
 const validateAnchors = (html, label) => {
   const ids = new Set(
     [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]),
@@ -841,69 +783,43 @@ const validateAnchors = (html, label) => {
 
 const documents = [
   {
-    key: "guide",
     source: "docs/ru.md",
     output: "docs/ru.html",
     lang: "ru",
-    active: "guide",
-    eyebrow: "РУКОВОДСТВО",
     title: "Руководство для начинающих",
-    subtitle:
-      "Пошаговое введение в язык Ixion: от первой программы до обобщённых типов, модулей и стандартной библиотеки.",
     description:
       "Руководство по языку программирования Ixion для начинающих: синтаксис, типы, списки, структуры, enum, сопоставление с образцом и модули.",
-    languages: [{ label: "RU", active: true }],
     next: {
       href: "../spec/specification.ru.html",
-      eyebrow: "ДАЛЬШЕ",
       title: "Спецификация языка",
-      text: "Нормативный контракт Core 1.0: система типов, вычисление и полная грамматика.",
     },
   },
   {
-    key: "spec-ru",
     source: "spec/specification.ru.md",
     output: "spec/specification.ru.html",
     lang: "ru",
     active: "spec",
-    eyebrow: "СПЕЦИФИКАЦИЯ",
     title: "Спецификация языка Ixion",
-    subtitle:
-      "Нормативный контракт Ixion Core 1.0: статическая корректность, вычисление, операторы и грамматика языка.",
+    translation: { href: "specification.en.html", lang: "en", label: "English" },
     description:
       "Спецификация языка Ixion Core 1.0: область определения, система типов, вычисление, операторы, шаблоны и полная синтаксическая грамматика.",
-    languages: [
-      { label: "RU", active: true },
-      { label: "EN", href: "specification.en.html" },
-    ],
     next: {
       href: "../docs/ru.html",
-      eyebrow: "ДАЛЬШЕ",
       title: "Руководство для начинающих",
-      text: "Практическое введение в язык с примерами и упражнениями.",
     },
   },
   {
-    key: "spec-en",
     source: "spec/specification.en.md",
     output: "spec/specification.en.html",
     lang: "en",
     active: "spec",
-    eyebrow: "SPECIFICATION",
     title: "Ixion Language Specification",
-    subtitle:
-      "The normative Ixion Core 1.0 contract: static validity, evaluation, operators and the complete grammar.",
+    translation: { href: "specification.ru.html", lang: "ru", label: "Русский" },
     description:
       "The Ixion Core 1.0 language specification: scope, type system, evaluation, operators, patterns and the complete syntactic grammar.",
-    languages: [
-      { label: "RU", href: "specification.ru.html" },
-      { label: "EN", active: true },
-    ],
     next: {
       href: "../docs/ru.html",
-      eyebrow: "NEXT",
       title: "Beginner's guide",
-      text: "A practical, example-driven introduction to the language (in Russian).",
     },
   },
 ];
@@ -928,33 +844,13 @@ const buildDocument = (config) => {
   const title = parsed.title || config.title;
   const sectionCount = parsed.headings.filter((heading) => heading.level === 2).length;
 
-  const meta = parsed.metadata.length
-    ? parsed.metadata
-    : [
-        `**${config.lang === "en" ? "Language" : "Язык"}:** ${config.lang.toUpperCase()}`,
-        `**${config.lang === "en" ? "Sections" : "Разделов"}:** ${sectionCount}`,
-      ];
-
   const article = parsed.blocks.map((block) => renderBlock(block, context)).join("\n");
   const sidebarToc = renderSidebarToc(parsed.headings, context);
-  const pageToc = renderPageToc(
-    parsed.headings.filter((heading) => heading.level === 2),
-    context,
-  );
-
+  const translation = config.translation;
   const body = `<div class="docs-layout">
   <button class="docs-overlay" type="button" aria-label="${ui.closeMenu}" tabindex="-1"></button>
   <aside class="docs-sidebar" id="docs-sidebar">
     <button class="docs-menu-close" type="button" aria-label="${ui.closeMenu}"><span aria-hidden="true">×</span></button>
-    <p class="sidebar-eyebrow">${config.eyebrow}</p>
-    <a class="sidebar-title" href="${path.posix.basename(config.output)}">${escapeHtml(title)}</a>
-    <p class="sidebar-meta">${config.lang.toUpperCase()} · ${sectionCount} ${
-      config.lang === "en"
-        ? sectionCount === 1
-          ? "section"
-          : "sections"
-        : pluralRu(sectionCount, "раздел", "раздела", "разделов")
-    }</p>
     <label class="docs-search">
       <span class="visually-hidden">${ui.searchLabel}</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
@@ -964,39 +860,20 @@ const buildDocument = (config) => {
       ${sidebarToc}
       <p class="toc-empty">${ui.noResults}</p>
     </nav>
-    <div class="sidebar-footer">
-      <a href="${REPO}/issues" target="_blank" rel="noopener noreferrer">${ui.issue} ↗</a>
-    </div>
   </aside>
   <main class="docs-main" id="main">
     <div class="doc-hero">
-      <div class="doc-breadcrumb">
-        <a href="../docs/index.html">${ui.breadcrumbDocs}</a>
-        <span aria-hidden="true">/</span>
-        <span>${config.eyebrow.toLowerCase()}</span>
-      </div>
-      <div class="doc-hero-row">
-        <div>
-          <h1>${escapeHtml(title)}</h1>
-          <p class="doc-subtitle">${escapeHtml(config.subtitle)}</p>
-        </div>
-        ${languageSwitch(config.languages)}
-      </div>
-      <div class="doc-meta">${meta.map((item) => `<span>${renderInline(item, context)}</span>`).join("")}</div>
+      <h1>${escapeHtml(title)}</h1>${translation ? `
+      <a class="doc-translation" href="${translation.href}" lang="${translation.lang}" hreflang="${translation.lang}">${translation.label}</a>` : ""}
     </div>
     <article class="doc-content">
       ${article}
     </article>
     <nav class="doc-next" aria-label="${ui.next}">
-      <a href="${config.next.href}">
-        <span class="next-eyebrow">${config.next.eyebrow}</span>
-        <span class="next-title">${config.next.title}</span>
-        <span class="next-text">${config.next.text}</span>
-      </a>
+      <a class="next-title" href="${config.next.href}">${config.next.title}</a>
       <a class="doc-top-link" href="#main">${ui.backToTop}</a>
     </nav>
   </main>
-  <aside class="docs-aside">${pageToc}</aside>
 </div>`;
 
   const html = pageShell({
@@ -1011,7 +888,6 @@ const buildDocument = (config) => {
   validateAnchors(html, config.output);
   write(config.output, html);
   console.log(`[docs] ${config.output} (${sectionCount} sections)`);
-  return { ...config, title, parsed, sectionCount };
 };
 
 /* -------------------------------------------------------------------------- */
@@ -1064,13 +940,10 @@ ${productions
   .join("\n")}
 </div>`;
 
-  const body = `<div class="docs-layout docs-layout-narrow">
+  const body = `<div class="docs-layout">
   <button class="docs-overlay" type="button" aria-label="${ui.closeMenu}" tabindex="-1"></button>
   <aside class="docs-sidebar" id="docs-sidebar">
     <button class="docs-menu-close" type="button" aria-label="${ui.closeMenu}"><span aria-hidden="true">×</span></button>
-    <p class="sidebar-eyebrow">СПРАВОЧНИК</p>
-    <a class="sidebar-title" href="grammar.html">Грамматика Ixion</a>
-    <p class="sidebar-meta">EBNF · ${productions.length} ${pluralRu(productions.length, "правило", "правила", "правил")}</p>
     <label class="docs-search">
       <span class="visually-hidden">${ui.searchLabel}</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
@@ -1086,28 +959,16 @@ ${productions
   </aside>
   <main class="docs-main" id="main">
     <div class="doc-hero">
-      <div class="doc-breadcrumb">
-        <a href="../docs/index.html">${ui.breadcrumbDocs}</a>
-        <span aria-hidden="true">/</span>
-        <span>грамматика</span>
-      </div>
-      <div class="doc-hero-row">
-        <div>
-          <h1>Грамматика Ixion</h1>
-          <p class="doc-subtitle">Полная синтаксическая грамматика языка в нотации EBNF.</p>
-        </div>
-        <div class="doc-lang-switch"><span class="active">EBNF</span></div>
-      </div>
-      <div class="doc-meta"><span><strong>Правил:</strong> ${productions.length}</span><span><a href="grammar.ebnf">Скачать .ebnf</a></span></div>
+      <h1>Грамматика Ixion</h1>
     </div>
     <article class="doc-content grammar-content">
       ${article}
     </article>
     <nav class="doc-next" aria-label="${ui.next}">
       <a href="../spec/specification.ru.html">
-        <span class="next-eyebrow">ДАЛЬШЕ</span>
+
         <span class="next-title">Спецификация языка</span>
-        <span class="next-text">Нормативное описание типов, вычисления и синтаксиса.</span>
+
       </a>
       <a class="doc-top-link" href="#main">${ui.backToTop}</a>
     </nav>
@@ -1120,7 +981,6 @@ ${productions
     description:
       "Полная синтаксическая грамматика языка Ixion в нотации EBNF.",
     prefix: "../",
-    active: "grammar",
     body,
     bodyClass: "docs-page grammar-page",
   });
@@ -1128,91 +988,24 @@ ${productions
   validateAnchors(html, "spec/grammar.html");
   write("spec/grammar.html", html);
   console.log(`[docs] spec/grammar.html (${productions.length} productions)`);
-  return { productions };
 };
 
 /* -------------------------------------------------------------------------- */
 /* Documentation hub                                                          */
 /* -------------------------------------------------------------------------- */
 
-const buildHub = (builtDocuments) => {
-  const lang = "ru";
-  const guide = builtDocuments.find((document) => document.key === "guide");
-  const spec = builtDocuments.find((document) => document.key === "spec-ru");
-  const grammar = builtDocuments.find((document) => document.key === "grammar");
-  const guideSections = guide?.sectionCount ?? 0;
-  const specSections = spec?.sectionCount ?? 0;
-  const grammarRules = grammar?.productions.length ?? 0;
-
+const buildHub = () => {
   const body = `<main class="hub-main" id="main">
-  <section class="hub-hero">
-    <p class="eyebrow">ДОКУМЕНТАЦИЯ</p>
-    <h1>Всё о языке <span>Ixion</span></h1>
-    <p class="hub-lead">Руководство для начинающих, нормативная спецификация и полная грамматика — в одном месте. Начните с практики или перейдите к точному контракту языка.</p>
-  </section>
-
-  <section class="hub-grid" aria-label="Разделы документации">
-    <a class="hub-card" href="ru.html">
-      <span class="card-number">01</span>
-      <h2>Руководство для начинающих</h2>
-      <p>Пошаговое введение: первая программа, типы, списки, структуры, enum, сопоставление с образцом, модули и стандартная библиотека.</p>
-      <span class="card-foot">
-        <span class="card-tags"><span>RU</span><span>${guideSections} ${pluralRu(guideSections, "раздел", "раздела", "разделов")}</span></span>
-        <span class="card-arrow" aria-hidden="true">↗</span>
-      </span>
-    </a>
-    <a class="hub-card" href="../spec/specification.ru.html">
-      <span class="card-number">02</span>
-      <h2>Спецификация языка</h2>
-      <p>Нормативный контракт Ixion Core 1.0: статическая корректность, система типов, вычисление, операторы и шаблоны.</p>
-      <span class="card-foot">
-        <span class="card-tags"><span>RU</span><span>EN</span><span>${specSections} ${pluralRu(specSections, "раздел", "раздела", "разделов")}</span></span>
-        <span class="card-arrow" aria-hidden="true">↗</span>
-      </span>
-    </a>
-    <a class="hub-card" href="../spec/grammar.html">
-      <span class="card-number">03</span>
-      <h2>Грамматика</h2>
-      <p>Полная синтаксическая грамматика языка в нотации EBNF. Удобный справочник с прямыми ссылками на каждое правило.</p>
-      <span class="card-foot">
-        <span class="card-tags"><span>EBNF</span><span>${grammarRules} ${pluralRu(grammarRules, "правило", "правила", "правил")}</span></span>
-        <span class="card-arrow" aria-hidden="true">↗</span>
-      </span>
-    </a>
-  </section>
-
-  <section class="hub-note">
-    <div>
-      <p class="eyebrow">С ЧЕГО НАЧАТЬ</p>
-      <h2>Если вы только знакомитесь с языком</h2>
-      <p>Откройте руководство и пройдите разделы по порядку. Каждая тема опирается на предыдущие, а примеры можно запускать локально.</p>
-      <a class="text-link" href="ru.html">Открыть руководство →</a>
-    </div>
-    <div>
-      <p class="eyebrow">ТОЧНЫЙ КОНТРАКТ</p>
-      <h2>Если нужны нормативные правила</h2>
-      <p>Спецификация описывает статическую корректность, вычисление и границы языка. Английская и русская версии задают один контракт.</p>
-      <a class="text-link" href="../spec/specification.ru.html">Открыть спецификацию →</a>
-    </div>
-  </section>
-
-  <section class="hub-quick">
-    <p class="eyebrow">БЫСТРЫЕ ССЫЛКИ</p>
-    <div class="quick-links">
-      <a href="ru.html#первая-программа">Первая программа</a>
-      <a href="ru.html#значения-и-базовые-типы">Базовые типы</a>
-      <a href="ru.html#привязки-let-и-let-mut">Привязки let и let mut</a>
-      <a href="ru.html#структуры-и-обновление-with">Структуры</a>
-      <a href="ru.html#enum-несколько-форм-одного-типа">Enum</a>
-      <a href="ru.html#case-и-шаблоны">Case и шаблоны</a>
-      <a href="ru.html#модули-и-несколько-файлов">Модули</a>
-      <a href="ru.html#стандартные-модули">Стандартные модули</a>
-    </div>
-  </section>
+  <h1>Документация Ixion</h1>
+  <ul class="hub-links">
+    <li><a href="ru.html">Руководство для начинающих</a><p>Первая программа, типы, сопоставление с образцом и стандартная библиотека.</p></li>
+    <li><a href="../spec/specification.ru.html">Спецификация языка</a><p>Правила синтаксиса, типизации и вычисления.</p></li>
+    <li><a href="../spec/grammar.html">Грамматика</a><p>Синтаксис языка в нотации EBNF.</p></li>
+  </ul>
 </main>`;
 
   const html = pageShell({
-    lang,
+    lang: "ru",
     title: "Документация Ixion",
     description:
       "Документация языка программирования Ixion: руководство для начинающих, спецификация Core 1.0 и грамматика в EBNF.",
@@ -1221,7 +1014,6 @@ const buildHub = (builtDocuments) => {
     body,
     bodyClass: "docs-page docs-hub-page",
     hasSidebar: false,
-    progress: false,
   });
 
   validateAnchors(html, "docs/index.html");
@@ -1233,9 +1025,8 @@ const buildHub = (builtDocuments) => {
 /* Main                                                                       */
 /* -------------------------------------------------------------------------- */
 
-const built = documents.map(buildDocument);
-const grammar = buildGrammar();
-built.push({ key: "grammar", ...grammar });
-buildHub(built);
+documents.forEach(buildDocument);
+buildGrammar();
+buildHub();
 
 console.log("[docs] done");
