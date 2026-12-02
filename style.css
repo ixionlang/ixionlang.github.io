@@ -204,7 +204,7 @@ pre:focus-visible {
   color: #f7f3fc;
   background:
     linear-gradient(90deg, rgb(12 9 16 / 65%), var(--hero-shade) 60%),
-    var(--hero-backdrop) url("assets/ixion-hero-distant.webp") 64% bottom / cover no-repeat;
+    var(--hero-backdrop) url("assets/ixion-hero-distant.webp?v=82125f344b29") 64% bottom / cover no-repeat;
 }
 .hero h1 {
   margin: 0 0 22px;
@@ -512,7 +512,7 @@ details[open] summary > span {
     background:
       linear-gradient(var(--hero-backdrop), var(--hero-shade) 90px)
         center bottom / 100% max(388px, 56.25vw) no-repeat,
-      var(--hero-backdrop) url("assets/ixion-hero-distant.webp")
+      var(--hero-backdrop) url("assets/ixion-hero-distant.webp?v=82125f344b29")
         right bottom / max(100%, 690px) auto no-repeat;
   }
   .hero h1 {
