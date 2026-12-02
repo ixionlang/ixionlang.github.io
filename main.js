@@ -5378,7 +5378,7 @@ var $author$project$Main$view = A2(
 							_List_Nil,
 							_List_fromArray(
 								[
-									$elm$html$Html$text('Ixion')
+									$elm$html$Html$text('ixion')
 								])),
 							A2(
 							$elm$html$Html$p,

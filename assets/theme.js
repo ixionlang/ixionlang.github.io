@@ -17,7 +17,7 @@
   const applyTheme = () => {
     const dark = preference === "dark" || (preference !== "light" && systemTheme.matches);
     root.dataset.theme = dark ? "dark" : "light";
-    browserColor.content = dark ? "#1d1b23" : "#f8f7f4";
+    browserColor.content = dark ? "#151419" : "#f8f7f4";
     themeSwitch?.setAttribute("aria-checked", String(dark));
   };
 

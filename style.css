@@ -31,20 +31,20 @@
 @media not print {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper: #1d1b23;
-    --ink: #edeaf3;
-    --ink-soft: #d8cce8;
-    --muted: #b8b0c1;
-    --accent: #bca9df;
-    --line: #403a49;
-    --panel: #25222d;
-    --surface: #23212a;
-    --soft: #302a3c;
-    --card: #25222c;
-    --card-hover: #302a3c;
+    --paper: #151419;
+    --ink: #f0edf2;
+    --ink-soft: #e3d7e9;
+    --muted: #bdb4c3;
+    --accent: #c0adee;
+    --line: #39333f;
+    --panel: #1b1a21;
+    --surface: #19181e;
+    --soft: #292432;
+    --card: #1d1b23;
+    --card-hover: #292432;
     --selection: #534469;
     --button-hover: #cfc2e6;
-    --code-bg: #26242c;
+    --code-bg: #1e1c24;
     --code-line: #484351;
     --code-ink: #dedbe5;
     --code-muted: #a9a0b2;
@@ -197,22 +197,35 @@ pre:focus-visible {
   transform: translate(24px, -50%);
 }
 .hero {
-  --hero-backdrop: #1d1b23;
-  --hero-shade: rgb(17 11 24 / 16%);
+  --hero-backdrop: #100e14;
+  --hero-shade: rgb(12 9 16 / 44%);
   min-height: max(540px, calc(100svh - 68px));
   padding-block: clamp(64px, 11svh, 140px) 48px;
   color: #f7f3fc;
   background:
-    linear-gradient(90deg, rgb(29 27 35 / 38%), var(--hero-shade) 60%),
+    linear-gradient(90deg, rgb(12 9 16 / 65%), var(--hero-shade) 60%),
     var(--hero-backdrop) url("assets/ixion-hero-distant.webp") 64% bottom / cover no-repeat;
 }
 .hero h1 {
   margin: 0 0 22px;
-  color: #d2bff3;
+  width: fit-content;
+  color: #c0adee;
   font-size: clamp(68px, 8vw, 112px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.055em;
+}
+@supports (background-clip: text) {
+  .hero h1 {
+    background-image: linear-gradient(105deg, #a1e8df, #abbcff 48%, #d89adf);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .hero h1 {
+    color: CanvasText;
+  }
 }
 .eyebrow {
   font-family: var(--mono);

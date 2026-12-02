@@ -46,7 +46,7 @@ view =
             ]
         , main_ [ id "main", class "hero" ]
             [ div [ class "wrap" ]
-                [ h1 [] [ text "Ixion" ]
+                [ h1 [] [ text "ixion" ]
                 , p [ class "hero-description" ] [ text "Статически типизированный язык для JVM с алгебраическими типами, сопоставлением с образцом и неизменяемыми данными." ]
                 ]
             ]
